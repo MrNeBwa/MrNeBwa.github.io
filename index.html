@@ -1,855 +1,222 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Юрий Тимошенко — C++ / Kotlin / Python разработчик</title>
-    <style>
-        :root {
-            --bg: #0d1117;
-            --bg-secondary: #161b22;
-            --fg: #c9d1d9;
-            --fg-bright: #f0f6fc;
-            --green: #3fb950;
-            --green-dim: #238636;
-            --blue: #58a6ff;
-            --cyan: #39c5cf;
-            --yellow: #d29922;
-            --red: #f85149;
-            --purple: #bc8cff;
-            --magenta: #f778ba;
-            --border: #30363d;
-            --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Consolas', monospace;
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            font-family: var(--font-mono);
-            background: var(--bg);
-            color: var(--fg);
-            line-height: 1.7;
-            font-size: 14px;
-            overflow-x: hidden;
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg); }
-        ::-webkit-scrollbar-thumb { background: var(--green-dim); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--green); }
-
-        /* Header */
-        .terminal-header {
-            position: fixed; top: 0; left: 0; right: 0;
-            background: var(--bg-secondary);
-            border-bottom: 1px solid var(--border);
-            z-index: 1000;
-            backdrop-filter: blur(10px);
-        }
-
-        .terminal-titlebar {
-            display: flex; align-items: center;
-            padding: 8px 16px; gap: 8px;
-        }
-
-        .terminal-buttons { display: flex; gap: 6px; }
-
-        .terminal-btn {
-            width: 12px; height: 12px;
-            border-radius: 50%; border: none; cursor: pointer;
-        }
-
-        .terminal-btn.red { background: var(--red); }
-        .terminal-btn.yellow { background: var(--yellow); }
-        .terminal-btn.green { background: var(--green); }
-
-        .terminal-title {
-            flex: 1; text-align: center;
-            font-size: 12px; color: var(--fg); opacity: 0.7;
-        }
-
-        /* Navigation */
-        .terminal-nav {
-            display: flex; padding: 0 16px; gap: 4px;
-            overflow-x: auto; scrollbar-width: none;
-        }
-        .terminal-nav::-webkit-scrollbar { display: none; }
-
-        .nav-link {
-            color: var(--fg); text-decoration: none;
-            padding: 8px 12px; font-size: 13px; white-space: nowrap;
-            border-bottom: 2px solid transparent;
-            transition: all 0.2s;
-        }
-        .nav-link:hover, .nav-link.active {
-            color: var(--green); border-bottom-color: var(--green);
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none; border: 1px solid var(--border);
-            color: var(--green); padding: 6px 10px;
-            font-family: var(--font-mono); font-size: 14px;
-            cursor: pointer; margin-left: auto;
-        }
-
-        main {
-            padding-top: 80px; max-width: 900px; margin: 0 auto;
-            padding-left: 20px; padding-right: 20px; padding-bottom: 60px;
-        }
-
-        /* Hero */
-        .hero {
-            padding: 40px 0;
-            display: flex; gap: 40px;
-            align-items: flex-start; flex-wrap: wrap;
-        }
-
-        .neofetch-logo {
-            font-size: 10px; line-height: 1.1;
-            color: var(--green); white-space: pre;
-            flex-shrink: 0;
-        }
-
-        .hero-info { flex: 1; min-width: 280px; }
-        .hero-info h1 { font-size: 24px; color: var(--fg-bright); margin-bottom: 4px; }
-        .hero-info .role { color: var(--green); font-size: 16px; margin-bottom: 16px; }
-
-        .hero-info .status {
-            display: inline-flex; align-items: center; gap: 6px;
-            background: rgba(63, 185, 80, 0.1);
-            border: 1px solid var(--green-dim);
-            padding: 4px 12px; border-radius: 12px;
-            font-size: 12px; color: var(--green); margin-bottom: 16px;
-        }
-        .hero-info .status::before {
-            content: ''; width: 8px; height: 8px;
-            background: var(--green); border-radius: 50%;
-            animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        .hero-info .location {
-            color: var(--fg); opacity: 0.7;
-            font-size: 13px; margin-bottom: 20px;
-        }
-
-        .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
-
-        .btn {
-            display: inline-flex; align-items: center; gap: 8px;
-            padding: 8px 16px;
-            font-family: var(--font-mono); font-size: 13px;
-            text-decoration: none;
-            border: 1px solid var(--border); border-radius: 6px;
-            cursor: pointer; transition: all 0.2s;
-            background: var(--bg-secondary); color: var(--fg);
-        }
-        .btn:hover { border-color: var(--green); color: var(--green); }
-        .btn-primary {
-            background: var(--green-dim);
-            border-color: var(--green); color: var(--fg-bright);
-        }
-        .btn-primary:hover { background: var(--green); color: var(--bg); }
-
-        /* Sections */
-        .section { padding: 40px 0; border-top: 1px solid var(--border); }
-        .section-header {
-            display: flex; align-items: baseline;
-            gap: 12px; margin-bottom: 8px;
-        }
-        .section-number { color: var(--green); font-size: 14px; }
-        .section-title { font-size: 18px; color: var(--fg-bright); }
-        .section-subtitle {
-            color: var(--fg); opacity: 0.7;
-            margin-bottom: 24px; font-size: 13px;
-        }
-
-        .prompt { color: var(--green); }
-        .prompt::before { content: '$ '; }
-
-        .about-text { margin-bottom: 20px; }
-        .about-text p { margin-bottom: 12px; }
-        .about-text .comment { color: var(--green-dim); }
-
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 16px; margin-top: 24px;
-        }
-        .stat-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 16px;
-            text-align: center;
-        }
-        .stat-value { font-size: 28px; color: var(--green); font-weight: bold; }
-        .stat-label { font-size: 12px; color: var(--fg); opacity: 0.7; margin-top: 4px; }
-
-        .code-block {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 16px;
-            overflow-x: auto; font-size: 12px; margin: 16px 0;
-        }
-        .code-block .comment { color: #8b949e; }
-        .code-block .keyword { color: var(--red); }
-        .code-block .string { color: var(--cyan); }
-        .code-block .type { color: var(--yellow); }
-        .code-block .func { color: var(--blue); }
-        .code-block .number { color: var(--purple); }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 16px;
-        }
-        .skill-category {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 16px;
-        }
-        .skill-category h3 {
-            color: var(--green); font-size: 14px;
-            margin-bottom: 12px; padding-bottom: 8px;
-            border-bottom: 1px solid var(--border);
-        }
-        .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-        .skill-tag {
-            background: rgba(63, 185, 80, 0.1);
-            border: 1px solid var(--green-dim);
-            color: var(--green);
-            padding: 3px 10px; border-radius: 4px;
-            font-size: 12px;
-        }
-
-        .timeline { position: relative; padding-left: 24px; }
-        .timeline::before {
-            content: ''; position: absolute;
-            left: 6px; top: 0; bottom: 0;
-            width: 2px; background: var(--border);
-        }
-        .timeline-item {
-            position: relative; margin-bottom: 32px;
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 16px;
-        }
-        .timeline-item::before {
-            content: ''; position: absolute;
-            left: -22px; top: 20px;
-            width: 10px; height: 10px;
-            background: var(--green); border-radius: 50%;
-            border: 2px solid var(--bg);
-        }
-        .timeline-header {
-            display: flex; justify-content: space-between;
-            align-items: flex-start; flex-wrap: wrap;
-            gap: 8px; margin-bottom: 8px;
-        }
-        .timeline-title { color: var(--fg-bright); font-size: 15px; }
-        .timeline-company { color: var(--green); font-size: 13px; }
-        .timeline-date { color: var(--fg); opacity: 0.6; font-size: 12px; }
-        .timeline-description {
-            font-size: 13px; color: var(--fg);
-            opacity: 0.8; margin-bottom: 8px;
-        }
-        .timeline-achievements { list-style: none; font-size: 12px; }
-        .timeline-achievements li {
-            padding: 4px 0; padding-left: 16px; position: relative;
-        }
-        .timeline-achievements li::before {
-            content: '▸'; color: var(--green);
-            position: absolute; left: 0;
-        }
-
-        .project-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 20px;
-            margin-bottom: 16px; transition: border-color 0.2s;
-        }
-        .project-card:hover { border-color: var(--green); }
-        .project-name { color: var(--fg-bright); font-size: 16px; margin-bottom: 8px; }
-        .project-name a { color: inherit; text-decoration: none; }
-        .project-name a:hover { color: var(--green); }
-
-        .project-tech { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
-        .project-tech span {
-            background: rgba(88, 166, 255, 0.1);
-            border: 1px solid rgba(88, 166, 255, 0.3);
-            color: var(--blue);
-            padding: 2px 8px; border-radius: 4px; font-size: 11px;
-        }
-
-        .education-card {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 20px;
-        }
-        .education-card h3 { color: var(--fg-bright); font-size: 15px; margin-bottom: 4px; }
-        .education-card .faculty { color: var(--green); font-size: 13px; margin-bottom: 4px; }
-        .education-card .year { color: var(--fg); opacity: 0.6; font-size: 12px; }
-        .education-card .status-badge {
-            display: inline-block;
-            background: rgba(210, 153, 34, 0.1);
-            border: 1px solid var(--yellow);
-            color: var(--yellow);
-            padding: 2px 8px; border-radius: 4px;
-            font-size: 11px; margin-top: 8px;
-        }
-
-        .contact-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 12px;
-        }
-        .contact-item {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 8px; padding: 16px;
-            display: flex; align-items: center; gap: 12px;
-            text-decoration: none; color: var(--fg);
-            transition: all 0.2s;
-        }
-        .contact-item:hover { border-color: var(--green); color: var(--green); }
-        .contact-icon {
-            font-size: 20px; width: 36px; height: 36px;
-            display: flex; align-items: center; justify-content: center;
-            background: rgba(63, 185, 80, 0.1); border-radius: 8px;
-        }
-        .contact-label { font-size: 11px; color: var(--fg); opacity: 0.6; }
-        .contact-value { font-size: 13px; }
-
-        /* Modal */
-        .modal-overlay {
-            display: none;
-            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-            background: rgba(0, 0, 0, 0.8);
-            z-index: 2000;
-            align-items: center; justify-content: center;
-            padding: 20px;
-        }
-        .modal-overlay.active { display: flex; }
-        .modal {
-            background: var(--bg-secondary);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            max-width: 500px; width: 100%; overflow: hidden;
-        }
-        .modal-header {
-            display: flex; justify-content: space-between;
-            align-items: center; padding: 16px 20px;
-            border-bottom: 1px solid var(--border);
-        }
-        .modal-header h3 { color: var(--fg-bright); font-size: 14px; }
-        .modal-close {
-            background: none; border: none; color: var(--fg);
-            font-size: 20px; cursor: pointer; font-family: var(--font-mono);
-        }
-        .modal-close:hover { color: var(--red); }
-        .modal-body { padding: 20px; }
-        .cv-option {
-            display: block; width: 100%; padding: 16px;
-            margin-bottom: 12px;
-            background: var(--bg);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            text-align: left;
-            font-family: var(--font-mono); font-size: 13px;
-            color: var(--fg);
-            cursor: pointer;
-            transition: all 0.2s;
-            text-decoration: none;
-        }
-        .cv-option:hover { border-color: var(--green); color: var(--green); }
-        .cv-option:last-child { margin-bottom: 0; }
-        .cv-option-title { color: var(--fg-bright); font-size: 14px; margin-bottom: 4px; }
-        .cv-option-desc { font-size: 12px; opacity: 0.7; }
-
-        footer {
-            text-align: center; padding: 24px;
-            border-top: 1px solid var(--border);
-            font-size: 12px; color: var(--fg); opacity: 0.5;
-        }
-
-        .cursor {
-            display: inline-block; width: 8px; height: 16px;
-            background: var(--green);
-            animation: blink 1s step-end infinite;
-            vertical-align: middle; margin-left: 4px;
-        }
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0; }
-        }
-
-        @media (max-width: 768px) {
-            body { font-size: 13px; }
-            main { padding-left: 12px; padding-right: 12px; }
-            .hero { flex-direction: column; align-items: center; text-align: center; }
-            .neofetch-logo { font-size: 8px; }
-            .hero-info h1 { font-size: 20px; }
-            .terminal-nav { display: none; }
-            .terminal-nav.open {
-                display: flex; flex-direction: column; padding: 8px 16px;
-            }
-            .mobile-menu-btn { display: block; }
-            .hero-buttons { justify-content: center; }
-            .timeline { padding-left: 16px; }
-            .timeline-item::before {
-                left: -14px; width: 8px; height: 8px;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .neofetch-logo { font-size: 6px; }
-            .section-header { flex-direction: column; gap: 4px; }
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09091a">
+  <title>Юрий Тимошенко — разработчик C++, Kotlin и Python</title>
+  <meta name="description" content="Юрий Тимошенко (NeBwa) — разработчик из Минска. Системное программирование на C++, бэкенд на Kotlin и Python, компьютерная графика. Проекты, опыт, резюме и контакты.">
+  <link rel="canonical" href="https://nebwa.me/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Юрий Тимошенко · NeBwa">
+  <meta property="og:description" content="Разработчик C++, Kotlin и Python. Избранные проекты, опыт и контакты.">
+  <meta property="og:url" content="https://nebwa.me/">
+  <meta property="og:image" content="https://nebwa.me/assets/art/horizon.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="nebwa.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/art/horizon.webp" as="image">
+  <link rel="stylesheet" href="portfolio.css">
+  <script src="portfolio.js" defer></script>
 </head>
-<body>
-    <header class="terminal-header">
-        <div class="terminal-titlebar">
-            <div class="terminal-buttons">
-                <span class="terminal-btn red"></span>
-                <span class="terminal-btn yellow"></span>
-                <span class="terminal-btn green"></span>
-            </div>
-            <span class="terminal-title">yuriy@portfolio: ~/</span>
-            <button class="mobile-menu-btn" onclick="toggleMenu()">☰ menu</button>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.66 22.61c.58.11.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.52-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.17.08 1.78 1.19 1.78 1.19 1.04 1.78 2.72 1.27 3.38.97.1-.75.4-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.3 1.19-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07.74.82 1.19 1.85 1.19 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.18c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+    <symbol id="telegram" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .5a11.5 11.5 0 1 0 0 23 11.5 11.5 0 0 0 0-23ZM6 11.5q5.3-2.35 9.9-4.1c1.7-.64 2.13-.24 1.95 1.13-.26 2.1-.94 6.29-1.35 8.29-.18.88-.75 1.05-1.48.61l-3.92-2.68c-.64-.48-.58-.76-.05-1.27l4.05-3.86c.39-.45.13-.56-.36-.25l-5.78 3.66c-.6.39-1.11.42-1.73.21l-1.87-.61c-.72-.28-.44-.7.64-1.13Z" fill-rule="evenodd"/></symbol>
+    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2Zm3.2 3a1.9 1.9 0 1 0 0 3.8 1.9 1.9 0 0 0 0-3.8ZM4.6 9.4v10.3h3.2V9.4Zm5.3 0v10.3h3.2v-5.1c0-1.34.25-2.64 1.92-2.64 1.63 0 1.66 1.52 1.66 2.74v5h3.2V14c0-2.8-.6-4.85-3.79-4.85-1.52 0-2.54.85-2.96 1.65h-.05V9.4Z"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 4h8v2h2v2h10v12H2z" fill="#6044b2"/><path d="M2 9h20v11H2z" fill="#a880ff"/><path d="M2 4h8v2H4v3h16V8h2v3H4v7H2z" fill="#d4bdff"/><path d="M2 18h20v2H2z" fill="#8058df"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M7 3h10v4h5v14H2V7h5zm2 2v2h6V5z" fill-rule="evenodd"/><path d="M2 12h20v2H2z" fill="#593799"/><path d="M10 11h4v4h-4z" fill="#e9ddff"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><path d="M4 4h16v16H4zm2 2v12h12V6zM8 8h8v8H8zM7 1h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM7 19h2v4H7zm4 0h2v4h-2zm4 0h2v4h-2zM1 7h4v2H1zm0 4h4v2H1zm0 4h4v2H1zM19 7h4v2h-4zm0 4h4v2h-4zm0 4h4v2h-4z"/></symbol>
+    <symbol id="user" viewBox="0 0 24 24"><path d="M9 2h6v2h2v6h-2v2H9v-2H7V4h2zM7 14h10v2h3v2h2v4H2v-4h2v-2h3z"/></symbol>
+    <symbol id="bubble" viewBox="0 0 24 24"><path d="M2 3h20v15H9v2H7v2H5v-4H2z"/><path d="M6 10h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2z" fill="#261441"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="flow" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></symbol>
+  </svg>
+
+  <a class="skip" href="#projects" data-en="Skip to projects">К проектам</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top"><img src="nebwa.svg" width="36" height="34" alt="">NeBwa</a>
+      <nav id="navigation" aria-label="Навигация" data-label="Navigation">
+        <a href="#projects" data-en="Projects">Проекты</a>
+        <a href="#experience" data-en="Experience">Опыт</a>
+        <a href="#skills" data-en="Skills">Навыки</a>
+        <a href="#about" data-en="About">Обо мне</a>
+        <a href="#contact" data-en="Contact">Контакты</a>
+      </nav>
+      <div class="actions">
+        <div class="language">
+          <button type="button" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+          <span>/</span>
+          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
         </div>
-        <nav class="terminal-nav" id="terminalNav">
-            <a href="#about" class="nav-link">about</a>
-            <a href="#skills" class="nav-link">skills</a>
-            <a href="#experience" class="nav-link">experience</a>
-            <a href="#projects" class="nav-link">projects</a>
-            <a href="#education" class="nav-link">education</a>
-            <a href="#contact" class="nav-link">contact</a>
-        </nav>
-    </header>
-
-    <main>
-        <section class="hero" id="top">
-            <pre class="neofetch-logo">
-    ╔══════════════════╗      yuriy@portfolio
-    ║                  ║      ─────────────────
-    ║   ░▒▓█ C++ █▓▒░  ║      OS:      C++20 / Kotlin / Python
-    ║                  ║      Host:    Минск, Беларусь
-    ║   ╔══╗    ╔══╗   ║      Kernel:  Linux
-    ║   ║  ║    ║  ║   ║      Shell:   bash
-    ║   ╚══╝    ╚══╝   ║      IDE:     VSCode/CLion/IntelliJ
-    ║                  ║      Backend: FastAPI · Spring Boot
-    ╚══════════════════╝      GitHub:  github.com/MrNeBwa
-            </pre>
-            <div class="hero-info">
-                <h1>Юрий Тимошенко</h1>
-                <div class="role">C++ / Kotlin / Python Developer<span class="cursor"></span></div>
-                <div class="status">Открыт к предложениям</div>
-                <div class="location">📍 Минск · remote / hybrid</div>
-                <div class="hero-buttons">
-                    <button class="btn btn-primary" onclick="openCVModal()">⬇ Скачать CV</button>
-                    <a href="#contact" class="btn">✉ Связаться</a>
-                    <a href="https://github.com/MrNeBwa" target="_blank" class="btn">⎇ GitHub</a>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="about">
-            <div class="section-header">
-                <span class="section-number">01 //</span>
-                <h2 class="section-title">Обо мне</h2>
-            </div>
-            <p class="section-subtitle">cat ~/about.txt</p>
-
-            <div class="about-text">
-                <p><span class="comment">// Студент БГУИР, специализация — backend и системное программирование</span></p>
-                <p>Привет! Меня зовут Юрий, мне 18 лет. Учусь на факультете компьютерных систем и сетей в БГУИР по специальности «Программная инженерия» и параллельно работаю над backend- и системными проектами.</p>
-                <p>Основной стек — C++17/20 для высокопроизводительных задач, Kotlin для backend-сервисов и Python с FastAPI для REST API. Люблю разбираться, как всё устроено под капотом — от аллокаций до кэш-линий.</p>
-                <p>Ценю производительность, чистую архитектуру и модульность. Обладаю широким техническим кругозором и знаю несколько языков программирования, что помогает находить оптимальные решения для разных задач.</p>
-            </div>
-
-            <div class="code-block">
-<pre><span class="comment">// whoami.cpp</span>
-<span class="keyword">struct</span> <span class="type">Engineer</span> {
-    std::string_view  name   = <span class="string">"Yuriy Timoshenko"</span>;
-    std::size_t       age    = <span class="number">18</span>;
-    std::string_view  role   = <span class="string">"C++ / Kotlin / Python Developer"</span>;
-    std::string_view  city   = <span class="string">"Minsk"</span>;
-    std::string_view  uni    = <span class="string">"BSUIR, FKP"</span>;
-    bool              remote = <span class="keyword">true</span>;
-    std::string       focus  = <span class="string">"performance & clean code"</span>;
-};</pre>
-            </div>
-
-            <div class="stats-grid">
-                <div class="stat-card">
-                    <div class="stat-value">2+</div>
-                    <div class="stat-label">года в разработке</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">C2</div>
-                    <div class="stat-label">English</div>
-                </div>
-                <div class="stat-card">
-                    <div class="stat-value">3</div>
-                    <div class="stat-label">языка в стеке</div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="skills">
-            <div class="section-header">
-                <span class="section-number">02 //</span>
-                <h2 class="section-title">Навыки</h2>
-            </div>
-            <p class="section-subtitle">ls ~/skills/</p>
-
-            <div class="skills-grid">
-                <div class="skill-category">
-                    <h3>▸ Языки</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">C++17</span>
-                        <span class="skill-tag">C++20</span>
-                        <span class="skill-tag">Kotlin</span>
-                        <span class="skill-tag">Python</span>
-                        <span class="skill-tag">Bash</span>
-                        <span class="skill-tag">SQL</span>
-                        <span class="skill-tag">C</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Backend & API</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">FastAPI</span>
-                        <span class="skill-tag">Spring Boot</span>
-                        <span class="skill-tag">Ktor</span>
-                        <span class="skill-tag">Pydantic</span>
-                        <span class="skill-tag">SQLAlchemy</span>
-                        <span class="skill-tag">REST</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Графика & API</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">OpenGL</span>
-                        <span class="skill-tag">GLFW</span>
-                        <span class="skill-tag">GLAD</span>
-                        <span class="skill-tag">Unity</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Базы данных</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">PostgreSQL</span>
-                        <span class="skill-tag">Redis</span>
-                        <span class="skill-tag">SQLite</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Инструменты</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">CMake</span>
-                        <span class="skill-tag">Git</span>
-                        <span class="skill-tag">Docker</span>
-                        <span class="skill-tag">Podman</span>
-                        <span class="skill-tag">GCC</span>
-                        <span class="skill-tag">GDB</span>
-                        <span class="skill-tag">GitHub Actions</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Платформы</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Linux</span>
-                        <span class="skill-tag">Windows</span>
-                        <span class="skill-tag">VS Code</span>
-                        <span class="skill-tag">CLion</span>
-                        <span class="skill-tag">IntelliJ IDEA</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Концепции</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">ООП</span>
-                        <span class="skill-tag">RAII</span>
-                        <span class="skill-tag">STL</span>
-                        <span class="skill-tag">Coroutines</span>
-                        <span class="skill-tag">Алгоритмы</span>
-                        <span class="skill-tag">Структуры данных</span>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h3>▸ Языки общения</h3>
-                    <div class="skill-tags">
-                        <span class="skill-tag">Русский (родной)</span>
-                        <span class="skill-tag">English (C2)</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="experience">
-            <div class="section-header">
-                <span class="section-number">03 //</span>
-                <h2 class="section-title">Опыт</h2>
-            </div>
-            <p class="section-subtitle">cat ~/work_history.log</p>
-
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-title">Kotlin / Python (FastAPI) Developer</div>
-                            <div class="timeline-company">Freelance</div>
-                        </div>
-                        <div class="timeline-date">Март 2025 — настоящее время</div>
-                    </div>
-                    <p class="timeline-description">Разработка backend-сервисов и REST API для пет-проектов и заказных задач. Основной стек — Kotlin (Spring Boot / Ktor) и Python (FastAPI).</p>
-                    <ul class="timeline-achievements">
-                        <li>Проектирую REST API на FastAPI с асинхронной обработкой запросов, валидацией через Pydantic и автодокументацией через Swagger/OpenAPI</li>
-                        <li>Пишу backend-модули на Kotlin с использованием корутин и Spring Boot для микросервисной архитектуры</li>
-                        <li>Работаю с PostgreSQL и Redis, настраиваю миграции через Alembic / Flyway</li>
-                        <li>Покрытие тестами через pytest и JUnit5, интеграция тестов в CI через GitHub Actions</li>
-                        <li>Контейнеризация сервисов в Docker, деплой через docker-compose на VPS</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>Kotlin</span>
-                        <span>Spring Boot</span>
-                        <span>Ktor</span>
-                        <span>Python</span>
-                        <span>FastAPI</span>
-                        <span>PostgreSQL</span>
-                        <span>Redis</span>
-                        <span>Docker</span>
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="timeline-header">
-                        <div>
-                            <div class="timeline-title">C++ Developer</div>
-                            <div class="timeline-company">Freelance · github.com</div>
-                        </div>
-                        <div class="timeline-date">Сентябрь 2024 — настоящее время</div>
-                    </div>
-                    <p class="timeline-description">Разработка высокопроизводительных приложений на C++17/20 с нуля, с упором на модульность, производительность и графику.</p>
-                    <ul class="timeline-achievements">
-                        <li>Спроектировал архитектуру системы на C++17/20, обеспечив высокую производительность и модульность кода</li>
-                        <li>Интегрировал графические API (OpenGL, GLAD, GLFW) для визуализации данных и рендеринга объектов</li>
-                        <li>Оптимизировал управление памятью с помощью RAII и умных указателей — исключил утечки памяти</li>
-                        <li>Реализовал и профилировал алгоритмы сортировки для быстрого построения маршрутов</li>
-                        <li>Настроил сборку через CMake и контроль версий в Git/GitHub</li>
-                    </ul>
-                    <div class="project-tech">
-                        <span>C++17/20</span>
-                        <span>OpenGL</span>
-                        <span>GLFW</span>
-                        <span>CMake</span>
-                        <span>Git</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="projects">
-            <div class="section-header">
-                <span class="section-number">04 //</span>
-                <h2 class="section-title">Проекты</h2>
-            </div>
-            <p class="section-subtitle">ls ~/projects/</p>
-
-            <div class="project-card">
-                <div class="project-name">
-                    <a href="https://github.com/MrNeBwa" target="_blank">🚌 Система планирования городских пассажирских перевозок</a>
-                </div>
-                <p class="timeline-description">Пет-проект: система для визуализации и планирования маршрутов городского транспорта с упором на производительность и графику.</p>
-                <ul class="timeline-achievements">
-                    <li>Динамическое обновление сцен транспортных потоков в реальном времени</li>
-                    <li>Рендеринг объектов и визуализация маршрутов через OpenGL</li>
-                    <li>Оптимизированные структуры данных для быстрого построения графиков</li>
-                    <li>Исключены утечки памяти благодаря RAII и умным указателям</li>
-                </ul>
-                <div class="project-tech">
-                    <span>C++20</span>
-                    <span>OpenGL</span>
-                    <span>GLFW</span>
-                    <span>GLAD</span>
-                    <span>STL</span>
-                    <span>CMake</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-name">
-                    <a href="https://github.com/MrNeBwa" target="_blank">🔧 REST API сервисы (Kotlin / FastAPI)</a>
-                </div>
-                <p class="timeline-description">Backend-сервисы с авторизацией (JWT), валидацией входных данных, кэшированием в Redis и контейнеризацией.</p>
-                <ul class="timeline-achievements">
-                    <li>Асинхронная обработка запросов на FastAPI</li>
-                    <li>Микросервисы на Kotlin + Spring Boot с корутинами</li>
-                    <li>CI/CD через GitHub Actions, деплой в Docker</li>
-                </ul>
-                <div class="project-tech">
-                    <span>Python</span>
-                    <span>FastAPI</span>
-                    <span>Kotlin</span>
-                    <span>Spring Boot</span>
-                    <span>PostgreSQL</span>
-                    <span>Redis</span>
-                    <span>Docker</span>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <div class="project-name">
-                    <a href="https://github.com/MrNeBwa" target="_blank">⎇ Другие проекты на GitHub</a>
-                </div>
-                <p class="timeline-description">Различные учебные и экспериментальные проекты: алгоритмы, структуры данных, работа с системным программированием на Linux.</p>
-                <div class="project-tech">
-                    <span>C++</span>
-                    <span>Python</span>
-                    <span>Kotlin</span>
-                    <span>Linux</span>
-                    <span>Bash</span>
-                </div>
-            </div>
-        </section>
-
-        <section class="section" id="education">
-            <div class="section-header">
-                <span class="section-number">05 //</span>
-                <h2 class="section-title">Образование</h2>
-            </div>
-            <p class="section-subtitle">cat ~/education.txt</p>
-
-            <div class="education-card">
-                <h3>Белорусский государственный университет информатики и радиоэлектроники (БГУИР)</h3>
-                <div class="faculty">Факультет компьютерных систем и сетей (ФКП) — Программная инженерия</div>
-                <div class="year">2025 — 2029 (ожидается)</div>
-                <span class="status-badge">Неоконченное высшее</span>
-                <p class="timeline-description" style="margin-top: 12px;">Параллельно с учёбой углублённо изучаю C++, современные стандарты языка и best practices в системном и backend-программировании.</p>
-            </div>
-        </section>
-
-        <section class="section" id="contact">
-            <div class="section-header">
-                <span class="section-number">06 //</span>
-                <h2 class="section-title">Контакты</h2>
-            </div>
-            <p class="section-subtitle">cat ~/contacts.vcf</p>
-
-            <div class="contact-grid">
-                <a href="https://t.me/INeBwa" target="_blank" class="contact-item">
-                    <div class="contact-icon">✈</div>
-                    <div>
-                        <div class="contact-label">Telegram (предпочтительно)</div>
-                        <div class="contact-value">@INeBwa</div>
-                    </div>
-                </a>
-                <a href="tel:+375295551017" class="contact-item">
-                    <div class="contact-icon">☎</div>
-                    <div>
-                        <div class="contact-label">Телефон</div>
-                        <div class="contact-value">+375 (29) 555-10-17</div>
-                    </div>
-                </a>
-                <a href="mailto:nebwa.work@gmail.com" class="contact-item">
-                    <div class="contact-icon">✉</div>
-                    <div>
-                        <div class="contact-label">Email</div>
-                        <div class="contact-value">nebwa.work@gmail.com</div>
-                    </div>
-                </a>
-                <a href="https://github.com/MrNeBwa" target="_blank" class="contact-item">
-                    <div class="contact-icon">⎇</div>
-                    <div>
-                        <div class="contact-label">GitHub</div>
-                        <div class="contact-value">github.com/MrNeBwa</div>
-                    </div>
-                </a>
-            </div>
-
-            <div class="code-block" style="margin-top: 24px;">
-<pre><span class="comment"># Связаться со мной</span>
-<span class="prompt">echo "Готов к сотрудничеству!"</span>
-<span class="prompt">curl -s https://t.me/INeBwa</span>
-<span class="cursor"></span></pre>
-            </div>
-        </section>
-    </main>
-
-    <div class="modal-overlay" id="cvModal">
-        <div class="modal">
-            <div class="modal-header">
-                <h3>⬇ Выберите версию CV</h3>
-                <button class="modal-close" onclick="closeCVModal()">×</button>
-            </div>
-            <div class="modal-body">
-                <a href="Тимошенко%20Юрий%20Сергеевич-с++.pdf" download class="cv-option">
-                    <div class="cv-option-title">📕 Оригинал PDF</div>
-                    <div class="cv-option-desc">Файл «Тимошенко Юрий Сергеевич.pdf» из корневой папки.</div>
-                </a>
-                <a href="Тимошенко Юрий Сергеевич-linkedin.pdf" download class="cv-option">
-                    <div class="cv-option-title">📕 LinkedIn резюме</div>
-                    <div class="cv-option-desc">Резюме с сайта LinkedIn </div>
-                </a>
-            </div>
-        </div>
+        <a class="button resume" href="Тимошенко%20Юрий%20Сергеевич-с++.pdf" download data-open="cv">
+          <svg aria-hidden="true"><use href="#download"/></svg><span data-en="Résumé">Резюме</span>
+        </a>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Меню" data-label="Menu"><span></span></button>
+      </div>
     </div>
+  </header>
 
-    <footer>
-        <p>© 2026 Юрий Тимошенко · Сделано с ❤ и std::cout</p>
-        <p style="margin-top: 4px;">yuriy@portfolio:~$ <span style="color: var(--green);">exit 0</span></p>
-    </footer>
+  <main>
+    <section class="hero" aria-labelledby="name">
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="wrap intro">
+        <div class="status" data-en="Open to work">Открыт к предложениям</div>
+        <h1 id="name" data-en="Yuriy Tsimashenka">Юрий Тимошенко</h1>
+        <div class="role">C++ <span>/</span> Kotlin <span>/</span> Python <b data-en="Developer">разработчик</b></div>
+        <p data-en="I build backend services, system tools and interactive graphics. I like figuring out how to make a database respond faster or a map redraw more smoothly.">Разрабатываю бэкенд, системные утилиты и интерактивную графику. Люблю разбираться, как ускорить ответ базы данных или отрисовку карты.</p>
+        <div class="buttons">
+          <a class="button primary" href="#projects"><span data-en="View projects">Мои проекты</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="button" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Get in touch">Связаться</span></a>
+        </div>
+        <div class="social">
+          <a href="https://github.com/MrNeBwa" aria-label="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg></a>
+          <a href="https://t.me/INeBwa" aria-label="Telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg></a>
+          <a href="https://www.linkedin.com/in/nebwa/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
+          <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span data-en="Minsk, Belarus">Минск, Беларусь</span></span>
+        </div>
+      </div>
+    </section>
 
-    <script>
-        function toggleMenu() {
-            document.getElementById('terminalNav').classList.toggle('open');
-        }
-        function openCVModal() {
-            document.getElementById('cvModal').classList.add('active');
-        }
-        function closeCVModal() {
-            document.getElementById('cvModal').classList.remove('active');
-        }
-        document.getElementById('cvModal').addEventListener('click', function(e) {
-            if (e.target === this) closeCVModal();
-        });
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape') closeCVModal();
-        });
+    <section class="wrap projects" id="projects">
+      <div class="section-heading">
+        <h2><svg aria-hidden="true"><use href="#folder"/></svg><span data-en="Selected projects">Избранные проекты</span></h2>
+        <a class="text-link" href="https://github.com/MrNeBwa?tab=repositories" target="_blank" rel="noopener"><span data-en="All on GitHub">Все на GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+      <div class="cards">
+        <article>
+          <div class="cover"><img src="assets/art/core.webp" width="880" height="495" alt=""></div>
+          <div class="details">
+            <h3><a href="https://github.com/MrNeBwa/CoreKV" data-open="core" target="_blank" rel="noopener">CoreKV<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-en="An in-memory key-value store for Linux. It restores data from a log after a restart.">Хранилище «ключ — значение» в&nbsp;оперативной памяти. После перезапуска восстанавливает данные из&nbsp;журнала.</p>
+            <ul class="tags"><li>C++20</li><li>Linux</li><li>epoll</li><li>TCP</li></ul>
+          </div>
+        </article>
+        <article>
+          <div class="cover"><img src="assets/art/city.webp" width="880" height="495" alt=""></div>
+          <div class="details">
+            <h3><a href="https://github.com/MrNeBwa/OpenGl_map" data-open="city" target="_blank" rel="noopener">City Transport Planner<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-en="An interactive city map for designing transit routes, placing stops and editing timetables.">Интерактивная карта города, на которой можно прокладывать маршруты, добавлять остановки и составлять расписание.</p>
+            <ul class="tags"><li>C++17</li><li>OpenGL</li><li>ImGui</li></ul>
+          </div>
+        </article>
+        <article>
+          <div class="cover"><img src="assets/art/wisp.webp" width="880" height="495" alt=""></div>
+          <div class="details">
+            <h3><a href="https://github.com/MrNeBwa/OpenWisp" data-open="wisp" target="_blank" rel="noopener">OpenWisp<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-en="Voice typing across Android apps. It can filter noise and transcribe speech entirely on your phone.">Голосовой ввод для Android. Подавляет шум и распознаёт речь прямо на телефоне, даже без интернета.</p>
+            <ul class="tags"><li>Kotlin</li><li>Android</li><li>whisper.cpp</li></ul>
+          </div>
+        </article>
+      </div>
+      <div class="demo">
+        <svg aria-hidden="true"><use href="#flow"/></svg>
+        <div>
+          <h3 data-en="C++ flowchart generator">Генератор блок-схем C++</h3>
+          <p data-en="Turn C++ code into an editable flowchart in your browser. The editor is in Russian.">Преобразует код в блок-схему по ГОСТ. Блоки и связи можно редактировать прямо в браузере.</p>
+        </div>
+        <a class="text-link" href="flowchart.html" target="_blank" rel="noopener"><span data-en="Try the demo">Открыть демо</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
 
-        const sections = document.querySelectorAll('.section, .hero');
-        const navLinks = document.querySelectorAll('.nav-link');
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                if (window.scrollY >= sectionTop) {
-                    current = section.getAttribute('id');
-                }
-            });
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
-            });
-        });
+    <section class="wrap split" id="experience">
+      <h2><svg aria-hidden="true"><use href="#case"/></svg><span data-en="Experience">Опыт</span></h2>
+      <div class="timeline">
+        <div>
+          <div class="period" data-en="Since March 2025 · Freelance">С марта 2025 · Фриланс</div>
+          <h3 data-en="Backend developer · Kotlin and Python">Бэкенд-разработчик · Kotlin и Python</h3>
+          <p data-en="I build REST APIs with FastAPI and Spring Boot, set up authentication, database migrations and Redis caching. I run tests in GitHub Actions and deploy services with Docker.">Проектирую REST API на FastAPI и Spring Boot. Настраиваю авторизацию, миграции баз данных и кэширование в Redis. Запускаю тесты в GitHub Actions и разворачиваю сервисы в Docker.</p>
+        </div>
+        <div>
+          <div class="period" data-en="Since September 2024 · Freelance">С сентября 2024 · Фриланс</div>
+          <h3 data-en="C++ developer">Разработчик C++</h3>
+          <p data-en="I build C++17 and C++20 applications. For my transport planner, I implemented the OpenGL map renderer and profiled the algorithms that update routes as the data changes.">Пишу приложения на C++17 и C++20. Для планировщика транспорта реализовал отрисовку карты через OpenGL и профилировал алгоритмы, которые перестраивают маршруты при изменении данных.</p>
+        </div>
+      </div>
+    </section>
 
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                document.getElementById('terminalNav').classList.remove('open');
-            });
-        });
+    <section class="wrap split" id="skills">
+      <h2><svg aria-hidden="true"><use href="#chip"/></svg><span data-en="Skills">Навыки</span></h2>
+      <dl class="skills">
+        <div><dt data-en="Languages">Языки</dt><dd>C++17/20, C, Kotlin, Python, SQL, Bash</dd></div>
+        <div><dt data-en="Backend">Бэкенд</dt><dd>FastAPI, Spring Boot, Ktor, Pydantic, SQLAlchemy</dd></div>
+        <div><dt data-en="Storage">Базы данных</dt><dd>PostgreSQL, Redis, SQLite</dd></div>
+        <div><dt data-en="Graphics">Графика</dt><dd>OpenGL, GLFW, GLAD, Dear ImGui, Unity</dd></div>
+        <div><dt data-en="Tools">Инструменты</dt><dd>Linux, Git, CMake, GCC, GDB, Docker, GitHub Actions</dd></div>
+      </dl>
+    </section>
 
-        console.log('%c Юрий Тимошенко — C++ / Kotlin / Python Developer ', 'background: #0d1117; color: #3fb950; font-size: 16px; font-family: monospace; padding: 8px;');
-        console.log('%c$ echo "Привет! Загляни на github.com/MrNeBwa"', 'color: #58a6ff; font-family: monospace;');
-    </script>
+    <section class="wrap split" id="about">
+      <h2><svg aria-hidden="true"><use href="#user"/></svg><span data-en="About me">Обо мне</span></h2>
+      <div class="bio">
+        <p data-en="I’m Yuriy, a developer based in Minsk. I study software engineering at the Belarusian State University of Informatics and Radioelectronics (BSUIR). I’m due to graduate in 2029.">Я Юрий, разработчик из Минска. Учусь на программной инженерии в Белорусском государственном университете информатики и радиоэлектроники (БГУИР). Планирую выпуститься в 2029 году.</p>
+        <p data-en="I like finding out where a program spends its time. Sometimes that means looking at how data sits in memory, sometimes at how a server waits for a socket. I build small tools to test my ideas, like CppPerfTrack, which measures runtime, CPU time and memory use.">Мне интересно, на что программа тратит время. Иногда ответ кроется в расположении данных в памяти, иногда в том, как сервер ждёт ответа от сети. Чтобы проверять догадки, пишу свои инструменты. Например, CppPerfTrack измеряет общее и процессорное время работы программы, а также пиковый расход памяти.</p>
+        <a class="text-link" href="https://github.com/MrNeBwa/CppPerfTest" target="_blank" rel="noopener"><span data-en="CppPerfTrack on GitHub">CppPerfTrack на GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <p class="languages" data-en="Russian · Native　 /　 English · C2">Русский · родной　 /　 Английский · C2</p>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap split">
+        <div>
+          <h2><svg aria-hidden="true"><use href="#bubble"/></svg><span data-en="Contact">Контакты</span></h2>
+          <p data-en="Open to remote work and hybrid roles in Minsk. Telegram is the best way to reach me.">Рассматриваю удалённую работу и гибрид в Минске. Удобнее всего написать мне в Telegram.</p>
+        </div>
+        <div class="channels">
+          <a class="text-link" href="https://t.me/INeBwa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram @INeBwa<svg aria-hidden="true"><use href="#external"/></svg></a>
+          <div class="email">
+            <a href="mailto:nebwa.work@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>nebwa.work@gmail.com</a>
+            <button type="button" class="copy" aria-label="Скопировать почту" data-label="Copy email"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <span class="feedback" role="status"></span>
+          </div>
+          <div class="other">
+            <a href="tel:+375295551017">+375 29 555-10-17</a>
+            <a href="https://github.com/MrNeBwa" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/nebwa/" target="_blank" rel="noopener">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <span>© 2026 <span data-en="Yuriy Tsimashenka">Юрий Тимошенко</span></span>
+    <a href="#top"><span data-en="Back to top">Наверх</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+  </footer>
+
+  <dialog id="cv" aria-labelledby="cv-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть" data-label="Close">×</button></form>
+    <h2 id="cv-title" data-en="Download résumé">Скачать резюме</h2>
+    <a class="file" href="Тимошенко%20Юрий%20Сергеевич-с++.pdf" download>
+      <span><strong data-en="C++ developer">Разработчик C++</strong><small data-en="Russian · PDF">Русский · PDF</small></span><svg aria-hidden="true"><use href="#download"/></svg>
+    </a>
+    <a class="file" href="Тимошенко%20Юрий%20Сергеевич-linkedin.pdf" download>
+      <span><strong data-en="LinkedIn profile">Профиль LinkedIn</strong><small data-en="English · PDF">Английский · PDF</small></span><svg aria-hidden="true"><use href="#download"/></svg>
+    </a>
+  </dialog>
+  <dialog id="project" aria-labelledby="project-title">
+    <form method="dialog"><button class="close" aria-label="Закрыть" data-label="Close">×</button></form>
+    <h2 id="project-title"></h2>
+    <div id="core" hidden>
+      <p data-en="CoreKV is a Linux server that stores data in RAM. You can connect with redis-cli to write and retrieve keys and set expiry times.">CoreKV — сервер под Linux, который хранит данные в памяти. Через redis-cli можно записывать и читать значения, а также задавать срок жизни ключей.</p>
+      <p data-en="A single event loop uses epoll to handle connections. I split the hash table into 64 shards, each with its own lock, so writing to one shard leaves the others available.">За соединениями следит один цикл событий на epoll. Я разделил хеш-таблицу на 64 части с отдельными блокировками. Пока идёт запись в одну часть, остальные остаются доступны.</p>
+      <p data-en="By default, the server writes each change to a log on disk before confirming the operation. On startup it replays the log to rebuild the table.">По умолчанию сервер подтверждает операцию только после записи изменения в журнал на диске. При запуске он заново применяет записи и восстанавливает таблицу.</p>
+    </div>
+    <div id="city" hidden>
+      <p data-en="The planner lets you sketch a city or generate a street grid, add stops and compare routes without needing a real city dataset.">В планировщике можно нарисовать город или сгенерировать сетку улиц, расставить остановки и сравнить варианты маршрутов. Данные реального города для этого не нужны.</p>
+      <p data-en="Dijkstra’s algorithm finds the shortest path between stops. OpenGL draws the map and routes, and Dear ImGui powers the timetable and fleet editors.">Кратчайший путь между остановками ищет алгоритм Дейкстры. Для отрисовки карты и маршрутов я использовал OpenGL, а для редакторов расписания и транспорта — Dear ImGui.</p>
+      <p data-en="The planner has separate permissions for administrators, dispatchers and viewers.">Для администратора, диспетчера и наблюдателя предусмотрены разные права доступа.</p>
+    </div>
+    <div id="wisp" hidden>
+      <p data-en="OpenWisp adds a floating dictation button over Android apps. Tap it to dictate a message and insert the result in the current text field.">OpenWisp добавляет поверх приложений Android кнопку диктовки. Нажимаешь, произносишь фразу, и готовый текст попадает в активное поле ввода.</p>
+      <p data-en="In local mode the phone removes background noise, transcribes speech and can clean up filler words using a language model. Once the models are downloaded, audio stays on the device.">В локальном режиме телефон фильтрует фоновый шум, распознаёт речь и может убрать слова-паразиты с помощью языковой модели. После загрузки моделей звук обрабатывается на устройстве.</p>
+      <p data-en="Other options include live captions through Android’s speech service and cloud transcription with your own API key.">Можно также выбрать потоковое распознавание через Android или подключить облачный сервис со своим API-ключом.</p>
+    </div>
+    <a class="button primary" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg><span data-en="View source on GitHub">Код на GitHub</span></a>
+  </dialog>
 </body>
 </html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Генератор блок-схем C++ · NeBwa</title>
+  <link rel="icon" href="nebwa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/index-odP0mJ_3.css">
+  <style>
+    /* Keep the prebuilt editor's canvas usable beside its two tool panels. */
+    #root .h-screen { height: calc(100dvh - 44px) }
+    #root .w-64 { overflow-y: auto }
+    .demo-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-inline: 16px;
+      height: 44px;
+      background: #100e24;
+      color: #e6deff;
+      font: 500 14px system-ui, sans-serif;
+    }
+    .demo-bar button { display: none; padding: 8px; cursor: pointer }
+    .demo-bar a:hover, .demo-bar button:hover { color: #c4a4ff }
+    @media (max-width: 900px) {
+      .demo-bar button { display: block }
+      #root .w-64 { position: absolute; z-index: 20; left: 0; top: 44px }
+      .demo-bar:has([aria-expanded="false"]) + #root .w-64 { display: none }
+      #root .w-80 { position: absolute; inset: auto 0 0; height: 48%; width: 100%; z-index: 10 }
+      #root .react-flow__minimap { display: none }
+    }
+  </style>
+  <script defer src="assets/index-BxEbakI9.js"></script>
+</head>
+<body>
+  <nav class="demo-bar">
+    <a href="./index.html#projects">← Портфолио</a>
+    <button type="button" aria-expanded="false">Файлы и настройки</button>
+  </nav>
+  <div id="root"></div>
+  <script>
+    const toolsButton = document.querySelector('.demo-bar button');
+    function showTools(open) {
+      toolsButton.setAttribute('aria-expanded', String(open));
+      toolsButton.textContent = open ? 'Закрыть ×' : 'Файлы и настройки';
+    }
+    toolsButton.addEventListener('click', () => showTools(toolsButton.getAttribute('aria-expanded') !== 'true'));
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape') showTools(false);
+    });
+    document.addEventListener('change', event => {
+      if (event.target.type === 'file') showTools(false);
+    });
+  </script>
+</body>
+</html>
