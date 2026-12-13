@@ -150,7 +150,7 @@ h1 {
 h1::after { content: ""; display: inline-block; width: .43em; height: .093em; margin-left: .09em; background: #ac80ff; vertical-align: baseline }
 .role { font: 600 clamp(18px, 1.64vw, 24px)/1.5 var(--mono); color: #c1a0ff; letter-spacing: -.03em }
 .role span { color: #8264bf }
-.role b { font-weight: 500 }
+.role b { font-weight: 650; color: #decaff }
 .intro p { width: min(530px, 47vw); margin-top: 21px; font-size: 18px; line-height: 1.6; color: #cdccde; text-wrap: pretty }
 .buttons { margin-top: 30px; gap: 14px }
 .primary { background: linear-gradient(115deg,#8450f5,#753fdf); border-color: #a171ff; box-shadow: 0 4px 26px #7736e12e, inset 0 1px #ffffff18; gap: 14px }
@@ -192,7 +192,7 @@ h3 { font-weight: 650; letter-spacing: -.025em; font-size: 22px; line-height: 1.
 .tags { gap: 7px; padding: 22px 0 0; list-style: none; flex-wrap: wrap; margin-top: auto }
 .tags li { padding: 5px 9px; color: #c9afff; background: #a57bff17; border-radius: 6px; font: 500 12px var(--mono) }
 .demo { margin-top: 24px; padding: 24px; gap: 20px }
-.demo > svg { width: 34px; height: 34px; color: var(--accent) }
+.demo > .shot { width: 135px; flex: none }
 .demo h3 { font-size: 19px }
 .demo p { margin-top: 4px }
 .demo a { margin-left: auto; flex: none }
@@ -302,7 +302,7 @@ dialog .button { margin-top: 26px; width: fit-content }
   .sky i:nth-child(5) { left: 18% }
   .status { font-size: 13px }
   h1 { font-size: min(9.25vw, 58px); margin-block: 18px 10px }
-  .role { font-size: min(4.5vw, 21px) }
+  .role { font-size: min(4.02vw, 21px) }
   .intro p { width: 100%; max-width: 490px; margin-top: 16px; font-size: 16px }
   .buttons { margin-top: 24px; gap: 10px }
   .buttons .button { font-size: 15px; padding-inline: 18px; min-height: 47px; gap: 9px }
@@ -320,6 +320,7 @@ dialog .button { margin-top: 26px; width: fit-content }
   .details p { font-size: 15px }
   .tags li { padding-inline: 9px }
   .demo { margin-top: 0; align-items: flex-start; flex-direction: column; padding: 20px; gap: 15px }
+  .demo > .shot { width: 100% }
   .demo a { margin-left: 0 }
   .split { padding-block: 48px }
   .skills div { grid-template-columns: 1fr; gap: 3px }
@@ -360,3 +361,121 @@ dialog .button { margin-top: 26px; width: fit-content }
   :root { scroll-behavior: auto }
   *, *::before, *::after { animation: none !important; transition: none !important }
 }
+
+/* Project screenshots */
+.cover { position: relative }
+.count {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  padding: 5px 8px;
+  background: #070619d6;
+  border: 1px solid #fff3;
+  color: #fff;
+  border-radius: 7px;
+  font: 500 12px var(--mono);
+}
+.count svg { width: 15px; height: 15px }
+.details a::before { z-index: 1 }
+.timeline small { display: block; color: #a59db9; margin-top: 12px }
+#project { width: min(800px, 94%); max-height: 90dvh }
+#project .close, #viewer .close { position: sticky; float: right; top: 0; margin: -5px -5px 0 0; z-index: 2; background: #25213c }
+#project p { font-size: 15px }
+figure { margin: 0 0 20px }
+.screens { display: flex; align-items: center; justify-content: center; gap: 12px }
+.shot {
+  display: block;
+  border-radius: 10px;
+  border: 1px solid #474161;
+  background: #0c0b1c;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+.shot:hover { border-color: #bca3ff; transform: translateY(-2px) }
+.shot img { display: block; width: 100%; height: auto }
+#city .shot { max-width: 580px }
+#wisp .shot { max-width: 165px }
+figcaption { margin-top: 9px; font-size: 13px; color: #bcb5d2; text-align: center }
+#viewer {
+  width: min(96%, 1510px);
+  height: 94dvh;
+  max-height: none;
+  padding: 14px;
+  background: #080714;
+}
+#viewer .close { position: absolute; top: 12px; right: 12px; margin: 0 }
+#viewer .zoom { display: grid; place-items: center; position: absolute; z-index: 2; top: 12px; right: 56px; width: 36px; height: 36px; border-radius: 8px; background: #25213c }
+.zoom[aria-pressed="true"] .plus { display: none }
+#viewer .viewport { grid-template-columns: minmax(0, 1fr); height: calc(100% - 60px); display: grid; overflow: auto }
+#viewer img { margin: auto; display: block; max-width: 100%; max-height: calc(94dvh - 90px); cursor: zoom-in }
+#viewer img.zoomed { max-width: none; max-height: none; min-width: min(115%, 640px); cursor: zoom-out }
+.controls { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: 8px; height: 50px; font-size: 14px; text-align: center }
+.controls button { flex: none; font-size: 22px; background: #25213c; height: 40px; width: 40px; border-radius: 50% }
+@media (max-width: 740px) {
+  #project { padding: 21px 16px }
+  #project .close { margin: -5px 0 0 0 }
+  .screens { gap: 5px }
+  .shot { border-radius: 6px }
+  #viewer { padding: 8px }
+  .controls { font-size: 12px }
+  .role { letter-spacing: -.05em }
+}
+
+/* Motion */
+.motion {
+  position: absolute;
+  right: max(5.5%, (100% - 1200px) / 2);
+  bottom: 28px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e3c9ff55;
+  background: #0a071b99;
+  color: #ded2fc;
+}
+.motion:hover { background: #302347 }
+.motion svg { display: block; margin: auto; width: 15px; height: 15px; stroke-width: 3 }
+.progress { height: 2px; position: absolute; inset: auto 0 -1px; background: linear-gradient(90deg, #8659fd, #d19bff); transform: scaleX(var(--progress,0)); transform-origin: left }
+.meteor {
+  position: absolute;
+  left: 62%;
+  top: 7%;
+  width: 110px;
+  height: 2px;
+  background: linear-gradient(90deg, white, #d0a6ff99 20%, transparent);
+  opacity: 0;
+  animation: streak 10s linear infinite 1.1s;
+}
+.meteor::before { content: ""; height: 4px; width: 4px; position: absolute; top: -1px; background: #fffbe1; box-shadow: 0 0 9px 3px #ffd0ffba }
+.meteor + .meteor { top: 12%; left: 87%; width: 74px; animation-delay: 6s }
+@keyframes streak {
+  0% { opacity: 0; transform: translate(0,0) rotate(-30deg) }
+  3% { opacity: 1 }
+  10%, 100% { opacity: 0; transform: translate(-185px,107px) rotate(-30deg) }
+}
+@keyframes enter { from { opacity: 0; translate: 0 14px } to { opacity: 1; translate: 0 0 } }
+@keyframes blink { 0%, 45%, 100% { opacity: 1 } 50%, 95% { opacity: .14 } }
+@keyframes open { from { opacity: 0; transform: scale(.98) translateY(6px) } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px #4be6a217 } 50% { box-shadow: 0 0 0 7px #4be6a207, 0 0 15px #4be6a294 } }
+@keyframes bounce { 50% { transform: translateY(3px) } }
+.intro > *, .arrived { animation: enter .5s ease-out backwards }
+.intro h1, .cards article:nth-child(2) { animation-delay: .06s }
+.intro .role, .cards article:nth-child(3) { animation-delay: .12s }
+.intro p { animation-delay: .16s }
+.intro .buttons { animation-delay: .2s }
+.intro .social { animation-delay: .24s }
+h1::after { animation: blink 1.6s ease infinite }
+.status::before { animation: pulse 2.8s ease-in-out infinite }
+.buttons .primary:hover svg { animation: bounce .7s ease-in-out infinite }
+dialog[open] { animation: open .2s ease-out }
+.details svg { transition: transform .25s }
+article:hover .details svg { transform: translate(2px,-2px) }
+@media (max-width: 740px) {
+  .motion { bottom: 14px; width: 32px; height: 32px }
+  .meteor { top: 11%; transform-origin: left }
+}
+.still { scroll-behavior: auto }
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important }

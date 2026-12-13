@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09091a">
-  <title>Юрий Тимошенко — разработчик C++, Kotlin и Python</title>
-  <meta name="description" content="Юрий Тимошенко (NeBwa) — разработчик из Минска. Системное программирование на C++, бэкенд на Kotlin и Python, компьютерная графика. Проекты, опыт, резюме и контакты.">
+  <title>Yuriy Tsimashenka — Backend Developer | Go, C++ &amp; Python</title>
+  <meta name="description" content="Backend developer based in Minsk. Go, C++ and Python. Freelancing since 2024, currently porting C++ tools to Go. Explore projects, code, experience and résumé.">
   <link rel="canonical" href="https://nebwa.me/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Юрий Тимошенко · NeBwa">
-  <meta property="og:description" content="Разработчик C++, Kotlin и Python. Избранные проекты, опыт и контакты.">
+  <meta property="og:title" content="Yuriy Tsimashenka · Backend Developer">
+  <meta property="og:description" content="Go, C++ and Python. Backend services, storage engines and performance tools.">
   <meta property="og:url" content="https://nebwa.me/">
   <meta property="og:image" content="https://nebwa.me/assets/art/horizon.webp">
   <meta name="twitter:card" content="summary_large_image">
@@ -34,144 +34,149 @@
     <symbol id="user" viewBox="0 0 24 24"><path d="M9 2h6v2h2v6h-2v2H9v-2H7V4h2zM7 14h10v2h3v2h2v4H2v-4h2v-2h3z"/></symbol>
     <symbol id="bubble" viewBox="0 0 24 24"><path d="M2 3h20v15H9v2H7v2H5v-4H2z"/><path d="M6 10h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2z" fill="#261441"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
-    <symbol id="flow" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="6" rx="1"/><path d="M12 8v4M5 16v-4h14v4"/><rect x="2" y="16" width="6" height="6" rx="1"/><rect x="16" y="16" width="6" height="6" rx="1"/></symbol>
+    <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/></symbol>
   </svg>
 
-  <a class="skip" href="#projects" data-en="Skip to projects">К проектам</a>
+  <a class="skip" href="#projects" data-ru="К проектам">Skip to projects</a>
   <header>
     <div class="wrap bar">
       <a class="brand" href="#top"><img src="nebwa.svg" width="36" height="34" alt="">NeBwa</a>
-      <nav id="navigation" aria-label="Навигация" data-label="Navigation">
-        <a href="#projects" data-en="Projects">Проекты</a>
-        <a href="#experience" data-en="Experience">Опыт</a>
-        <a href="#skills" data-en="Skills">Навыки</a>
-        <a href="#about" data-en="About">Обо мне</a>
-        <a href="#contact" data-en="Contact">Контакты</a>
+      <nav id="navigation" aria-label="Navigation" data-label-ru="Навигация">
+        <a href="#projects" data-ru="Проекты">Projects</a>
+        <a href="#experience" data-ru="Опыт">Experience</a>
+        <a href="#skills" data-ru="Навыки">Skills</a>
+        <a href="#about" data-ru="Обо мне">About</a>
+        <a href="#contact" data-ru="Контакты">Contact</a>
       </nav>
       <div class="actions">
         <div class="language">
-          <button type="button" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
+          <button type="button" lang="en" aria-label="English" aria-pressed="true">EN</button>
           <span>/</span>
-          <button type="button" lang="en" aria-label="English" aria-pressed="false">EN</button>
+          <button type="button" lang="ru" aria-label="Русский" aria-pressed="false">RU</button>
         </div>
-        <a class="button resume" href="Тимошенко%20Юрий%20Сергеевич-с++.pdf" download data-open="cv">
-          <svg aria-hidden="true"><use href="#download"/></svg><span data-en="Résumé">Резюме</span>
+        <a class="button resume" href="Yuriy-Tsimashenka-Backend-EN.pdf" download data-open="cv">
+          <svg aria-hidden="true"><use href="#download"/></svg><span data-ru="Резюме">Résumé</span>
         </a>
-        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Меню" data-label="Menu"><span></span></button>
+        <button class="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Menu" data-label-ru="Меню"><span></span></button>
       </div>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </header>
 
   <main>
     <section class="hero" aria-labelledby="name">
-      <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><span class="meteor"></span><span class="meteor"></span></div>
+      <button class="motion" type="button" aria-label="Pause animations" data-label-ru="Приостановить анимацию" hidden>
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
+      </button>
       <div class="wrap intro">
-        <div class="status" data-en="Open to work">Открыт к предложениям</div>
-        <h1 id="name" data-en="Yuriy Tsimashenka">Юрий Тимошенко</h1>
-        <div class="role">C++ <span>/</span> Kotlin <span>/</span> Python <b data-en="Developer">разработчик</b></div>
-        <p data-en="I build backend services, system tools and interactive graphics. I like figuring out how to make a database respond faster or a map redraw more smoothly.">Разрабатываю бэкенд, системные утилиты и интерактивную графику. Люблю разбираться, как ускорить ответ базы данных или отрисовку карты.</p>
+        <div class="status" data-ru="Открыт к предложениям">Open to opportunities</div>
+        <h1 id="name" data-ru="Юрий Тимошенко">Yuriy Tsimashenka</h1>
+        <div class="role"><b data-ru="Бэкенд-разработчик">Backend Developer</b> <span>·</span> Go <span>/</span> C++ <span>/</span> Python</div>
+        <p data-ru="В разработке с 2024 года. Среди моих проектов — REST API, хранилище данных и профилировщик. Сейчас переношу серверные инструменты с C++ на Go.">Since 2024, I’ve built REST APIs, a key-value store and a profiler. I’m now porting backend tools from C++ to Go to improve performance.</p>
         <div class="buttons">
-          <a class="button primary" href="#projects"><span data-en="View projects">Мои проекты</span><svg aria-hidden="true"><use href="#down"/></svg></a>
-          <a class="button" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-en="Get in touch">Связаться</span></a>
+          <a class="button primary" href="#projects"><span data-ru="Мои проекты">View projects</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+          <a class="button" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-ru="Связаться">Get in touch</span></a>
         </div>
         <div class="social">
           <a href="https://github.com/MrNeBwa" aria-label="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg></a>
           <a href="https://t.me/INeBwa" aria-label="Telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg></a>
           <a href="https://www.linkedin.com/in/nebwa/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
-          <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span data-en="Minsk, Belarus">Минск, Беларусь</span></span>
+          <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Минск, Беларусь">Minsk, Belarus</span></span>
         </div>
       </div>
     </section>
 
     <section class="wrap projects" id="projects">
       <div class="section-heading">
-        <h2><svg aria-hidden="true"><use href="#folder"/></svg><span data-en="Selected projects">Избранные проекты</span></h2>
-        <a class="text-link" href="https://github.com/MrNeBwa?tab=repositories" target="_blank" rel="noopener"><span data-en="All on GitHub">Все на GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <h2><svg aria-hidden="true"><use href="#folder"/></svg><span data-ru="Избранные проекты">Selected projects</span></h2>
+        <a class="text-link" href="https://github.com/MrNeBwa?tab=repositories" target="_blank" rel="noopener"><span data-ru="Все на GitHub">All on GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="cards">
         <article>
-          <div class="cover"><img src="assets/art/core.webp" width="880" height="495" alt=""></div>
+          <div class="cover"><img src="assets/art/core.webp" width="880" height="495" alt=""><span class="count" aria-hidden="true"><svg><use href="#picture"/></svg>1</span></div>
           <div class="details">
             <h3><a href="https://github.com/MrNeBwa/CoreKV" data-open="core" target="_blank" rel="noopener">CoreKV<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p data-en="An in-memory key-value store for Linux. It restores data from a log after a restart.">Хранилище «ключ — значение» в&nbsp;оперативной памяти. После перезапуска восстанавливает данные из&nbsp;журнала.</p>
+            <p data-ru="Хранилище «ключ — значение» в оперативной памяти. После перезапуска восстанавливает данные из журнала.">A C++ key-value server that works with redis-cli. A write-ahead log restores in-memory data after restarts.</p>
             <ul class="tags"><li>C++20</li><li>Linux</li><li>epoll</li><li>TCP</li></ul>
           </div>
         </article>
         <article>
-          <div class="cover"><img src="assets/art/city.webp" width="880" height="495" alt=""></div>
+          <div class="cover"><img src="assets/art/city.webp" width="880" height="495" alt=""><span class="count" aria-hidden="true"><svg><use href="#picture"/></svg>1</span></div>
           <div class="details">
             <h3><a href="https://github.com/MrNeBwa/OpenGl_map" data-open="city" target="_blank" rel="noopener">City Transport Planner<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p data-en="An interactive city map for designing transit routes, placing stops and editing timetables.">Интерактивная карта города, на которой можно прокладывать маршруты, добавлять остановки и составлять расписание.</p>
+            <p data-ru="Интерактивная карта города, на которой можно прокладывать маршруты, добавлять остановки и составлять расписание.">An interactive city map for designing transit routes, placing stops and editing timetables.</p>
             <ul class="tags"><li>C++17</li><li>OpenGL</li><li>ImGui</li></ul>
           </div>
         </article>
         <article>
-          <div class="cover"><img src="assets/art/wisp.webp" width="880" height="495" alt=""></div>
+          <div class="cover"><img src="assets/art/wisp.webp" width="880" height="495" alt=""><span class="count" aria-hidden="true"><svg><use href="#picture"/></svg>3</span></div>
           <div class="details">
             <h3><a href="https://github.com/MrNeBwa/OpenWisp" data-open="wisp" target="_blank" rel="noopener">OpenWisp<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p data-en="Voice typing across Android apps. It can filter noise and transcribe speech entirely on your phone.">Голосовой ввод для Android. Подавляет шум и распознаёт речь прямо на телефоне, даже без интернета.</p>
+            <p data-ru="Голосовой ввод для Android. Подавляет шум и распознаёт речь прямо на телефоне, даже без интернета.">Voice typing across Android apps. It can filter noise and transcribe speech entirely on your phone.</p>
             <ul class="tags"><li>Kotlin</li><li>Android</li><li>whisper.cpp</li></ul>
           </div>
         </article>
       </div>
       <div class="demo">
-        <svg aria-hidden="true"><use href="#flow"/></svg>
+        <button type="button" class="shot" aria-label="Enlarge flowchart editor screenshot" data-label-ru="Увеличить скриншот редактора блок-схем"><img src="assets/screens/flow.png" loading="lazy" alt="C++ flowchart editor" data-alt-ru="Редактор блок-схем C++" width="1500" height="840"></button>
         <div>
-          <h3 data-en="C++ flowchart generator">Генератор блок-схем C++</h3>
-          <p data-en="Turn C++ code into an editable flowchart in your browser. The editor is in Russian.">Преобразует код в блок-схему по ГОСТ. Блоки и связи можно редактировать прямо в браузере.</p>
+          <h3 data-ru="Генератор блок-схем C++">C++ flowchart generator</h3>
+          <p data-ru="Преобразует код в блок-схему по ГОСТ. Блоки и связи можно редактировать прямо в браузере.">Turn C++ code into an editable flowchart in your browser. The editor is in Russian.</p>
         </div>
-        <a class="text-link" href="flowchart.html" target="_blank" rel="noopener"><span data-en="Try the demo">Открыть демо</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="text-link" href="flowchart.html" target="_blank" rel="noopener"><span data-ru="Открыть демо">Try the demo</span><svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
     </section>
 
     <section class="wrap split" id="experience">
-      <h2><svg aria-hidden="true"><use href="#case"/></svg><span data-en="Experience">Опыт</span></h2>
+      <h2><svg aria-hidden="true"><use href="#case"/></svg><span data-ru="Опыт">Experience</span></h2>
       <div class="timeline">
         <div>
-          <div class="period" data-en="Since March 2025 · Freelance">С марта 2025 · Фриланс</div>
-          <h3 data-en="Backend developer · Kotlin and Python">Бэкенд-разработчик · Kotlin и Python</h3>
-          <p data-en="I build REST APIs with FastAPI and Spring Boot, set up authentication, database migrations and Redis caching. I run tests in GitHub Actions and deploy services with Docker.">Проектирую REST API на FastAPI и Spring Boot. Настраиваю авторизацию, миграции баз данных и кэширование в Redis. Запускаю тесты в GitHub Actions и разворачиваю сервисы в Docker.</p>
+          <div class="period" data-ru="Сентябрь 2026 — сейчас · Частичная занятость">Sep 2026 — Present · Part-time contract</div>
+          <h3 data-ru="Бэкенд-разработчик · Go и C++">Backend Developer · Go &amp; C++</h3>
+          <p data-ru="Переношу серверные инструменты с C++ на Go. Нахожу самые затратные по времени операции в исходной реализации и оптимизирую их при переносе.">I identify which operations take the most time in existing C++ tools and optimize those code paths as I rewrite them in Go.</p>
+          <small data-ru="Заказчик и детали проекта под NDA">Client and project details covered by NDA</small>
         </div>
         <div>
-          <div class="period" data-en="Since September 2024 · Freelance">С сентября 2024 · Фриланс</div>
-          <h3 data-en="C++ developer">Разработчик C++</h3>
-          <p data-en="I build C++17 and C++20 applications. For my transport planner, I implemented the OpenGL map renderer and profiled the algorithms that update routes as the data changes.">Пишу приложения на C++17 и C++20. Для планировщика транспорта реализовал отрисовку карты через OpenGL и профилировал алгоритмы, которые перестраивают маршруты при изменении данных.</p>
+          <div class="period" data-ru="2024 — сейчас · Фриланс">2024 — Present · Freelance</div>
+          <h3 data-ru="Разработчик ПО · C++ и Python">Software Developer · C++ &amp; Python</h3>
+          <p data-ru="Пишу приложения на C++ и REST API на FastAPI. Настраиваю авторизацию, миграции PostgreSQL и кэширование в Redis. Автоматизирую тесты через GitHub Actions и разворачиваю сервисы в Docker.">I build C++ applications and REST APIs with Python and FastAPI. I handle authentication, PostgreSQL migrations and Redis caching, automate tests with GitHub Actions and deploy services with Docker.</p>
         </div>
       </div>
     </section>
 
     <section class="wrap split" id="skills">
-      <h2><svg aria-hidden="true"><use href="#chip"/></svg><span data-en="Skills">Навыки</span></h2>
+      <h2><svg aria-hidden="true"><use href="#chip"/></svg><span data-ru="Навыки">Skills</span></h2>
       <dl class="skills">
-        <div><dt data-en="Languages">Языки</dt><dd>C++17/20, C, Kotlin, Python, SQL, Bash</dd></div>
-        <div><dt data-en="Backend">Бэкенд</dt><dd>FastAPI, Spring Boot, Ktor, Pydantic, SQLAlchemy</dd></div>
-        <div><dt data-en="Storage">Базы данных</dt><dd>PostgreSQL, Redis, SQLite</dd></div>
-        <div><dt data-en="Graphics">Графика</dt><dd>OpenGL, GLFW, GLAD, Dear ImGui, Unity</dd></div>
-        <div><dt data-en="Tools">Инструменты</dt><dd>Linux, Git, CMake, GCC, GDB, Docker, GitHub Actions</dd></div>
+        <div><dt data-ru="Языки">Languages</dt><dd>Go, C++17/20, Python, SQL, Bash, Kotlin</dd></div>
+        <div><dt data-ru="Бэкенд">Backend</dt><dd>REST, FastAPI, Pydantic, SQLAlchemy, Spring Boot, Ktor</dd></div>
+        <div><dt data-ru="Базы данных">Storage</dt><dd>PostgreSQL, Redis, SQLite</dd></div>
+        <div><dt data-ru="Системное ПО">Systems</dt><dd>Linux, TCP/IP, epoll, <span data-ru="многопоточность">multithreading</span>, OpenGL</dd></div>
+        <div><dt data-ru="Инструменты">Tools</dt><dd>Docker, GitHub Actions, Git, CMake, GCC, GDB</dd></div>
       </dl>
     </section>
 
     <section class="wrap split" id="about">
-      <h2><svg aria-hidden="true"><use href="#user"/></svg><span data-en="About me">Обо мне</span></h2>
+      <h2><svg aria-hidden="true"><use href="#user"/></svg><span data-ru="Обо мне">About me</span></h2>
       <div class="bio">
-        <p data-en="I’m Yuriy, a developer based in Minsk. I study software engineering at the Belarusian State University of Informatics and Radioelectronics (BSUIR). I’m due to graduate in 2029.">Я Юрий, разработчик из Минска. Учусь на программной инженерии в Белорусском государственном университете информатики и радиоэлектроники (БГУИР). Планирую выпуститься в 2029 году.</p>
-        <p data-en="I like finding out where a program spends its time. Sometimes that means looking at how data sits in memory, sometimes at how a server waits for a socket. I build small tools to test my ideas, like CppPerfTrack, which measures runtime, CPU time and memory use.">Мне интересно, на что программа тратит время. Иногда ответ кроется в расположении данных в памяти, иногда в том, как сервер ждёт ответа от сети. Чтобы проверять догадки, пишу свои инструменты. Например, CppPerfTrack измеряет общее и процессорное время работы программы, а также пиковый расход памяти.</p>
-        <a class="text-link" href="https://github.com/MrNeBwa/CppPerfTest" target="_blank" rel="noopener"><span data-en="CppPerfTrack on GitHub">CppPerfTrack на GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-        <p class="languages" data-en="Russian · Native　 /　 English · C2">Русский · родной　 /　 Английский · C2</p>
+        <p data-ru="Я Юрий, разработчик из Минска. Учусь на программной инженерии в Белорусском государственном университете информатики и радиоэлектроники (БГУИР). Планирую выпуститься в 2029 году.">I’m Yuriy, a developer based in Minsk. I study software engineering at the Belarusian State University of Informatics and Radioelectronics (BSUIR). I’m due to graduate in 2029.</p>
+        <p data-ru="Мне интересно, на что программа тратит время. Иногда ответ кроется в расположении данных в памяти, иногда в том, как сервер ждёт ответа от сети. Чтобы проверять догадки, пишу свои инструменты. Например, CppPerfTrack измеряет общее и процессорное время работы программы, а также пиковый расход памяти.">I like finding out where a program spends its time. Sometimes that means looking at how data sits in memory, sometimes at how a server waits for a socket. I build small tools to test my ideas, like CppPerfTrack, which measures runtime, CPU time and memory use.</p>
+        <a class="text-link" href="https://github.com/MrNeBwa/CppPerfTest" target="_blank" rel="noopener"><span data-ru="CppPerfTrack на GitHub">CppPerfTrack on GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <p class="languages" data-ru="Русский · родной　 /　 Английский · C2">Russian · Native　 /　 English · C2</p>
       </div>
     </section>
 
     <section id="contact">
       <div class="wrap split">
         <div>
-          <h2><svg aria-hidden="true"><use href="#bubble"/></svg><span data-en="Contact">Контакты</span></h2>
-          <p data-en="Open to remote work and hybrid roles in Minsk. Telegram is the best way to reach me.">Рассматриваю удалённую работу и гибрид в Минске. Удобнее всего написать мне в Telegram.</p>
+          <h2><svg aria-hidden="true"><use href="#bubble"/></svg><span data-ru="Контакты">Contact</span></h2>
+          <p data-ru="Рассматриваю удалённую работу и гибрид в Минске. Удобнее всего написать мне в Telegram.">Hiring a backend developer? I’m open to remote roles and hybrid work in Minsk. Reach me by email or Telegram.</p>
         </div>
         <div class="channels">
           <a class="text-link" href="https://t.me/INeBwa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram @INeBwa<svg aria-hidden="true"><use href="#external"/></svg></a>
           <div class="email">
             <a href="mailto:nebwa.work@gmail.com"><svg aria-hidden="true"><use href="#mail"/></svg>nebwa.work@gmail.com</a>
-            <button type="button" class="copy" aria-label="Скопировать почту" data-label="Copy email"><svg aria-hidden="true"><use href="#copy"/></svg></button>
+            <button type="button" class="copy" aria-label="Copy email" data-label-ru="Скопировать почту"><svg aria-hidden="true"><use href="#copy"/></svg></button>
             <span class="feedback" role="status"></span>
           </div>
           <div class="other">
@@ -184,39 +189,71 @@
     </section>
   </main>
   <footer class="wrap">
-    <span>© 2026 <span data-en="Yuriy Tsimashenka">Юрий Тимошенко</span></span>
-    <a href="#top"><span data-en="Back to top">Наверх</span><svg aria-hidden="true"><use href="#down"/></svg></a>
+    <span>© 2026 <span data-ru="Юрий Тимошенко">Yuriy Tsimashenka</span></span>
+    <a href="#top"><span data-ru="Наверх">Back to top</span><svg aria-hidden="true"><use href="#down"/></svg></a>
   </footer>
 
   <dialog id="cv" aria-labelledby="cv-title">
-    <form method="dialog"><button class="close" aria-label="Закрыть" data-label="Close">×</button></form>
-    <h2 id="cv-title" data-en="Download résumé">Скачать резюме</h2>
-    <a class="file" href="Тимошенко%20Юрий%20Сергеевич-с++.pdf" download>
-      <span><strong data-en="C++ developer">Разработчик C++</strong><small data-en="Russian · PDF">Русский · PDF</small></span><svg aria-hidden="true"><use href="#download"/></svg>
+    <form method="dialog"><button class="close" aria-label="Close" data-label-ru="Закрыть">×</button></form>
+    <h2 id="cv-title" data-ru="Скачать резюме">Download résumé</h2>
+    <a class="file" href="Yuriy-Tsimashenka-Backend-EN.pdf" download>
+      <span><strong data-ru="Английский">English</strong><small>Backend Developer · PDF</small></span><svg aria-hidden="true"><use href="#download"/></svg>
     </a>
-    <a class="file" href="Тимошенко%20Юрий%20Сергеевич-linkedin.pdf" download>
-      <span><strong data-en="LinkedIn profile">Профиль LinkedIn</strong><small data-en="English · PDF">Английский · PDF</small></span><svg aria-hidden="true"><use href="#download"/></svg>
+    <a class="file" href="Yuriy-Tsimashenka-Backend-RU.pdf" download>
+      <span><strong data-ru="Русский">Russian</strong><small data-ru="Бэкенд-разработчик · PDF">Backend Developer · PDF</small></span><svg aria-hidden="true"><use href="#download"/></svg>
     </a>
   </dialog>
   <dialog id="project" aria-labelledby="project-title">
-    <form method="dialog"><button class="close" aria-label="Закрыть" data-label="Close">×</button></form>
+    <form method="dialog"><button class="close" aria-label="Close" data-label-ru="Закрыть">×</button></form>
     <h2 id="project-title"></h2>
     <div id="core" hidden>
-      <p data-en="CoreKV is a Linux server that stores data in RAM. You can connect with redis-cli to write and retrieve keys and set expiry times.">CoreKV — сервер под Linux, который хранит данные в памяти. Через redis-cli можно записывать и читать значения, а также задавать срок жизни ключей.</p>
-      <p data-en="A single event loop uses epoll to handle connections. I split the hash table into 64 shards, each with its own lock, so writing to one shard leaves the others available.">За соединениями следит один цикл событий на epoll. Я разделил хеш-таблицу на 64 части с отдельными блокировками. Пока идёт запись в одну часть, остальные остаются доступны.</p>
-      <p data-en="By default, the server writes each change to a log on disk before confirming the operation. On startup it replays the log to rebuild the table.">По умолчанию сервер подтверждает операцию только после записи изменения в журнал на диске. При запуске он заново применяет записи и восстанавливает таблицу.</p>
+      <figure>
+        <div class="screens">
+          <button type="button" class="shot" aria-label="Enlarge screenshot — CoreKV retrieves the same key after a server restart" data-label-ru="Увеличить скриншот — CoreKV восстанавливает значение после перезапуска сервера"><img src="assets/screens/core.png" width="1316" height="436" loading="lazy" alt="CoreKV retrieves the same key after a server restart" data-alt-ru="CoreKV восстанавливает значение после перезапуска сервера"></button>
+        </div>
+        <figcaption data-ru="Чтение одного ключа через redis-cli до и после перезапуска.">The same key before and after a restart, read with redis-cli.</figcaption>
+      </figure>
+      <p data-ru="CoreKV — сервер под Linux, который хранит данные в памяти. Через redis-cli можно записывать и читать значения, а также задавать срок жизни ключей.">CoreKV is a Linux server that stores data in RAM. You can connect with redis-cli to write and retrieve keys and set expiry times.</p>
+      <p data-ru="За соединениями следит один цикл событий на epoll. Я разделил хеш-таблицу на 64 части с отдельными блокировками. Пока идёт запись в одну часть, остальные остаются доступны.">A single event loop uses epoll to handle connections. I split the hash table into 64 shards, each with its own lock, so writing to one shard leaves the others available.</p>
+      <p data-ru="По умолчанию сервер подтверждает операцию только после записи изменения в журнал на диске. При запуске он заново применяет записи и восстанавливает таблицу.">By default, the server writes each change to a log on disk before confirming the operation. On startup it replays the log to rebuild the table.</p>
     </div>
     <div id="city" hidden>
-      <p data-en="The planner lets you sketch a city or generate a street grid, add stops and compare routes without needing a real city dataset.">В планировщике можно нарисовать город или сгенерировать сетку улиц, расставить остановки и сравнить варианты маршрутов. Данные реального города для этого не нужны.</p>
-      <p data-en="Dijkstra’s algorithm finds the shortest path between stops. OpenGL draws the map and routes, and Dear ImGui powers the timetable and fleet editors.">Кратчайший путь между остановками ищет алгоритм Дейкстры. Для отрисовки карты и маршрутов я использовал OpenGL, а для редакторов расписания и транспорта — Dear ImGui.</p>
-      <p data-en="The planner has separate permissions for administrators, dispatchers and viewers.">Для администратора, диспетчера и наблюдателя предусмотрены разные права доступа.</p>
+      <figure>
+        <div class="screens">
+          <button type="button" class="shot" aria-label="Enlarge screenshot — Route 2 and its stops on the simulated city map" data-label-ru="Увеличить скриншот — Маршрут № 2 и его остановки на карте города"><img src="assets/screens/routes.png" width="1440" height="900" loading="lazy" alt="Route 2 and its stops on the simulated city map" data-alt-ru="Маршрут № 2 и его остановки на карте города"></button>
+        </div>
+        <figcaption data-ru="В панели маршрута видны остановки, часы работы и интервал движения.">The route inspector shows stops, service hours and departure intervals.</figcaption>
+      </figure>
+      <p data-ru="В планировщике можно нарисовать город или сгенерировать сетку улиц, расставить остановки и сравнить варианты маршрутов. Данные реального города для этого не нужны.">The planner lets you sketch a city or generate a street grid, add stops and compare routes without needing a real city dataset.</p>
+      <p data-ru="Кратчайший путь между остановками ищет алгоритм Дейкстры. Для отрисовки карты и маршрутов я использовал OpenGL, а для редакторов расписания и транспорта — Dear ImGui.">Dijkstra’s algorithm finds the shortest path between stops. OpenGL draws the map and routes, and Dear ImGui powers the timetable and fleet editors.</p>
+      <p data-ru="Для администратора, диспетчера и наблюдателя предусмотрены разные права доступа.">The planner has separate permissions for administrators, dispatchers and viewers.</p>
     </div>
     <div id="wisp" hidden>
-      <p data-en="OpenWisp adds a floating dictation button over Android apps. Tap it to dictate a message and insert the result in the current text field.">OpenWisp добавляет поверх приложений Android кнопку диктовки. Нажимаешь, произносишь фразу, и готовый текст попадает в активное поле ввода.</p>
-      <p data-en="In local mode the phone removes background noise, transcribes speech and can clean up filler words using a language model. Once the models are downloaded, audio stays on the device.">В локальном режиме телефон фильтрует фоновый шум, распознаёт речь и может убрать слова-паразиты с помощью языковой модели. После загрузки моделей звук обрабатывается на устройстве.</p>
-      <p data-en="Other options include live captions through Android’s speech service and cloud transcription with your own API key.">Можно также выбрать потоковое распознавание через Android или подключить облачный сервис со своим API-ключом.</p>
+      <figure>
+        <div class="screens">
+          <button type="button" class="shot" aria-label="Enlarge screenshot — Local dictation and noise suppression" data-label-ru="Увеличить скриншот — Локальная диктовка и шумоподавление"><img src="assets/screens/home.png" width="480" height="1067" loading="lazy" alt="Local dictation and noise suppression" data-alt-ru="Локальная диктовка и шумоподавление"></button>
+          <button type="button" class="shot" aria-label="Enlarge screenshot — On-device speech model options" data-label-ru="Увеличить скриншот — Выбор модели распознавания речи"><img src="assets/screens/models-advisor.png" width="480" height="1067" loading="lazy" alt="On-device speech model options" data-alt-ru="Выбор модели распознавания речи"></button>
+          <button type="button" class="shot" aria-label="Enlarge screenshot — Appearance settings" data-label-ru="Увеличить скриншот — Настройки оформления"><img src="assets/screens/theme-picker.png" width="480" height="1067" loading="lazy" alt="Appearance settings" data-alt-ru="Настройки оформления"></button>
+        </div>
+        <figcaption data-ru="Локальная диктовка, выбор речевой модели и темы на Android.">Local dictation, speech model selection and themes on Android.</figcaption>
+      </figure>
+      <p data-ru="OpenWisp добавляет поверх приложений Android кнопку диктовки. Нажимаешь, произносишь фразу, и готовый текст попадает в активное поле ввода.">OpenWisp adds a floating dictation button over Android apps. Tap it to dictate a message and insert the result in the current text field.</p>
+      <p data-ru="В локальном режиме телефон фильтрует фоновый шум, распознаёт речь и может убрать слова-паразиты с помощью языковой модели. После загрузки моделей звук обрабатывается на устройстве.">In local mode the phone removes background noise, transcribes speech and can clean up filler words using a language model. Once the models are downloaded, audio stays on the device.</p>
+      <p data-ru="Можно также выбрать потоковое распознавание через Android или подключить облачный сервис со своим API-ключом.">Other options include live captions through Android’s speech service and cloud transcription with your own API key.</p>
     </div>
-    <a class="button primary" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg><span data-en="View source on GitHub">Код на GitHub</span></a>
+    <a class="button primary" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg><span data-ru="Код на GitHub">View source on GitHub</span></a>
+  </dialog>
+  <dialog id="viewer" aria-labelledby="shot-caption">
+    <form method="dialog"><button class="close" aria-label="Close" data-label-ru="Закрыть">×</button></form>
+    <button type="button" class="zoom" aria-label="Zoom" data-label-ru="Увеличение" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6"/><path class="plus" d="M10 7v6"/></svg>
+    </button>
+    <div class="viewport" tabindex="0" role="group" aria-labelledby="shot-caption"><img alt=""></div>
+    <div class="controls">
+      <button type="button" aria-label="Previous screenshot" data-label-ru="Предыдущий скриншот">←</button>
+      <span id="shot-caption" aria-live="polite"></span>
+      <button type="button" aria-label="Next screenshot" data-label-ru="Следующий скриншот">→</button>
+    </div>
   </dialog>
 </body>
 </html>

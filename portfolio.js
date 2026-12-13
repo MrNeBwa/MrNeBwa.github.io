@@ -31,6 +31,8 @@ matchMedia('(max-width: 950px)').addEventListener('change', () => setMenu(false)
 
 function updateHeader() {
   header.classList.toggle('solid', window.scrollY > 24);
+  const scrollDistance = document.documentElement.scrollHeight - window.innerHeight;
+  header.style.setProperty('--progress', Math.min(1, Math.max(0, window.scrollY / (scrollDistance || 1))));
   const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
   const top = header.offsetHeight;
   let active;
@@ -51,23 +53,51 @@ window.addEventListener('hashchange', updateHeader);
 window.addEventListener('resize', updateHeader);
 window.addEventListener('load', updateHeader);
 
-const translations = [...document.querySelectorAll('[data-en]')].map(node => ({
-  node, ru: node.textContent, en: node.dataset.en,
-}));
-const labels = [...document.querySelectorAll('[data-label]')].map(node => ({
-  node, ru: node.getAttribute('aria-label'), en: node.dataset.label,
+const translations = [...document.querySelectorAll('[data-ru]')].map(node => ({
+  node, en: node.textContent, ru: node.dataset.ru,
 }));
 const languages = document.querySelectorAll('.language button');
-const title = { ru: document.title, en: 'Yuriy Tsimashenka — C++, Kotlin and Python developer' };
+const title = { en: document.title, ru: 'Юрий Тимошенко — бэкенд-разработчик | Go, C++ и Python' };
+const attributes = [];
+for (const [attribute, key] of [['aria-label', 'label'], ['alt', 'alt']]) {
+  for (const node of document.querySelectorAll(`[data-${key}-ru]`)) {
+    attributes.push({ node, attribute, en: node.getAttribute(attribute), ru: node.getAttribute(`data-${key}-ru`) });
+  }
+}
 
 function setLanguage(lang) {
   document.documentElement.lang = lang;
   document.title = title[lang];
   for (const entry of translations) entry.node.textContent = entry[lang];
-  for (const entry of labels) entry.node.setAttribute('aria-label', entry[lang]);
+  for (const entry of attributes) entry.node.setAttribute(entry.attribute, entry[lang]);
   for (const button of languages) button.setAttribute('aria-pressed', String(button.lang === lang));
+  updateMotion();
   updateHeader();
 }
+
+const motion = document.querySelector('.motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let paused = false;
+try { paused = localStorage.getItem('paused') === 'true'; } catch { /* Optional preference. */ }
+
+function updateMotion() {
+  const ru = document.documentElement.lang === 'ru';
+  const label = paused
+    ? (ru ? 'Включить анимацию' : 'Play animations')
+    : (ru ? 'Приостановить анимацию' : 'Pause animations');
+  motion.hidden = reduced.matches;
+  motion.setAttribute('aria-label', label);
+  motion.title = label;
+  motion.querySelector('path').setAttribute('d', paused ? 'M6 4v16l13-8z' : 'M8 5v14M16 5v14');
+  document.documentElement.classList.toggle('still', paused || reduced.matches);
+}
+motion.addEventListener('click', () => {
+  paused = !paused;
+  updateMotion();
+  try { localStorage.setItem('paused', String(paused)); } catch { /* Optional preference. */ }
+});
+reduced.addEventListener('change', updateMotion);
+updateMotion();
 
 for (const button of languages) {
   button.addEventListener('click', () => {
@@ -76,7 +106,7 @@ for (const button of languages) {
   });
 }
 try {
-  if (localStorage.getItem('language') === 'en') setLanguage('en');
+  if (localStorage.getItem('language') === 'ru') setLanguage('ru');
 } catch { /* The default page is in Russian. */ }
 
 // Links still lead to the corresponding PDF or repository without JavaScript.
@@ -92,7 +122,7 @@ for (const link of document.querySelectorAll('[data-open]')) {
     }
     project.querySelector('h2').textContent = link.textContent;
     project.querySelector('a').href = link.href;
-    for (const detail of project.querySelectorAll('div')) detail.hidden = detail.id !== link.dataset.open;
+    for (const detail of project.querySelectorAll(':scope > div')) detail.hidden = detail.id !== link.dataset.open;
     project.showModal();
     project.scrollTop = 0;
   });
@@ -122,3 +152,55 @@ document.querySelector('.copy').addEventListener('click', async () => {
   clearTimeout(clearFeedback);
   clearFeedback = setTimeout(() => { feedback.textContent = ''; }, 2500);
 });
+
+const viewer = document.getElementById('viewer');
+const photo = viewer.querySelector('img');
+const zoom = viewer.querySelector('.zoom');
+const viewport = viewer.querySelector('.viewport');
+const [previous, next] = viewer.querySelectorAll('.controls button');
+let gallery = [];
+let current = 0;
+
+function showShot(index) {
+  current = (index + gallery.length) % gallery.length;
+  const source = gallery[current];
+  photo.src = source.src;
+  photo.alt = source.alt;
+  photo.classList.remove('zoomed');
+  zoom.setAttribute('aria-pressed', 'false');
+  viewport.scrollTo(0, 0);
+  viewer.querySelector('#shot-caption').textContent = source.alt;
+  previous.hidden = next.hidden = gallery.length < 2;
+}
+
+for (const shot of document.querySelectorAll('.shot')) {
+  shot.addEventListener('click', () => {
+    gallery = [...shot.parentElement.querySelectorAll('.shot img')];
+    showShot(gallery.indexOf(shot.querySelector('img')));
+    viewer.showModal();
+  });
+}
+previous.addEventListener('click', () => showShot(current - 1));
+next.addEventListener('click', () => showShot(current + 1));
+viewer.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight') showShot(current + 1);
+  if (event.key === 'ArrowLeft') showShot(current - 1);
+});
+function toggleZoom() {
+  const enlarged = photo.classList.toggle('zoomed');
+  zoom.setAttribute('aria-pressed', String(enlarged));
+  if (enlarged) viewport.focus({ preventScroll: true });
+}
+photo.addEventListener('click', toggleZoom);
+zoom.addEventListener('click', toggleZoom);
+
+const reveal = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (!entry.isIntersecting) continue;
+    entry.target.classList.add('arrived');
+    reveal.unobserve(entry.target);
+  }
+});
+for (const block of document.querySelectorAll('article, .demo, .timeline > div, .split h2, .skills > div, .bio, .channels')) {
+  reveal.observe(block);
+}
