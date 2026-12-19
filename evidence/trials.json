@@ -1,0 +1,150 @@
+{
+  "250000": [
+    {
+      "name": "250,000",
+      "duration_ms": 125.884,
+      "memory_kb": 23120,
+      "cpu_time_ms": 124.796,
+      "timestamp": "2026-12-19 03:29:35"
+    },
+    {
+      "name": "250,000",
+      "duration_ms": 135.699,
+      "memory_kb": 23132,
+      "cpu_time_ms": 134.444,
+      "timestamp": "2026-12-19 03:29:36"
+    },
+    {
+      "name": "250,000",
+      "duration_ms": 123.877,
+      "memory_kb": 23080,
+      "cpu_time_ms": 122.904,
+      "timestamp": "2026-12-19 03:29:38"
+    },
+    {
+      "name": "250,000",
+      "duration_ms": 124.108,
+      "memory_kb": 23164,
+      "cpu_time_ms": 123.138,
+      "timestamp": "2026-12-19 03:29:39"
+    },
+    {
+      "name": "250,000",
+      "duration_ms": 115.811,
+      "memory_kb": 23100,
+      "cpu_time_ms": 115.045,
+      "timestamp": "2026-12-19 03:29:40"
+    }
+  ],
+  "500000": [
+    {
+      "name": "500,000",
+      "duration_ms": 267.337,
+      "memory_kb": 33820,
+      "cpu_time_ms": 263.7,
+      "timestamp": "2026-12-19 03:29:35"
+    },
+    {
+      "name": "500,000",
+      "duration_ms": 247.157,
+      "memory_kb": 33932,
+      "cpu_time_ms": 245.437,
+      "timestamp": "2026-12-19 03:29:36"
+    },
+    {
+      "name": "500,000",
+      "duration_ms": 255.202,
+      "memory_kb": 33872,
+      "cpu_time_ms": 253.676,
+      "timestamp": "2026-12-19 03:29:38"
+    },
+    {
+      "name": "500,000",
+      "duration_ms": 240.884,
+      "memory_kb": 33788,
+      "cpu_time_ms": 238.739,
+      "timestamp": "2026-12-19 03:29:39"
+    },
+    {
+      "name": "500,000",
+      "duration_ms": 245.61,
+      "memory_kb": 33812,
+      "cpu_time_ms": 243.994,
+      "timestamp": "2026-12-19 03:29:40"
+    }
+  ],
+  "750000": [
+    {
+      "name": "750,000",
+      "duration_ms": 496.919,
+      "memory_kb": 44996,
+      "cpu_time_ms": 491.575,
+      "timestamp": "2026-12-19 03:29:35"
+    },
+    {
+      "name": "750,000",
+      "duration_ms": 405.326,
+      "memory_kb": 45044,
+      "cpu_time_ms": 402.218,
+      "timestamp": "2026-12-19 03:29:37"
+    },
+    {
+      "name": "750,000",
+      "duration_ms": 401.041,
+      "memory_kb": 45124,
+      "cpu_time_ms": 398.322,
+      "timestamp": "2026-12-19 03:29:38"
+    },
+    {
+      "name": "750,000",
+      "duration_ms": 358.54,
+      "memory_kb": 45184,
+      "cpu_time_ms": 356.586,
+      "timestamp": "2026-12-19 03:29:39"
+    },
+    {
+      "name": "750,000",
+      "duration_ms": 369.283,
+      "memory_kb": 45072,
+      "cpu_time_ms": 367.177,
+      "timestamp": "2026-12-19 03:29:41"
+    }
+  ],
+  "1000000": [
+    {
+      "name": "1,000,000",
+      "duration_ms": 656.708,
+      "memory_kb": 55524,
+      "cpu_time_ms": 652.367,
+      "timestamp": "2026-12-19 03:29:36"
+    },
+    {
+      "name": "1,000,000",
+      "duration_ms": 513.901,
+      "memory_kb": 55484,
+      "cpu_time_ms": 510.971,
+      "timestamp": "2026-12-19 03:29:37"
+    },
+    {
+      "name": "1,000,000",
+      "duration_ms": 550.593,
+      "memory_kb": 55264,
+      "cpu_time_ms": 546.975,
+      "timestamp": "2026-12-19 03:29:38"
+    },
+    {
+      "name": "1,000,000",
+      "duration_ms": 508.029,
+      "memory_kb": 55484,
+      "cpu_time_ms": 505.107,
+      "timestamp": "2026-12-19 03:29:40"
+    },
+    {
+      "name": "1,000,000",
+      "duration_ms": 504.996,
+      "memory_kb": 55380,
+      "cpu_time_ms": 502.105,
+      "timestamp": "2026-12-19 03:29:41"
+    }
+  ]
+}

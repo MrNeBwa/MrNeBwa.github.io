@@ -121,7 +121,7 @@ for (const link of document.querySelectorAll('[data-open]')) {
       return;
     }
     project.querySelector('h2').textContent = link.textContent;
-    project.querySelector('a').href = link.href;
+    project.querySelector(':scope > a').href = link.href;
     for (const detail of project.querySelectorAll(':scope > div')) detail.hidden = detail.id !== link.dataset.open;
     project.showModal();
     project.scrollTop = 0;
@@ -201,6 +201,6 @@ const reveal = new IntersectionObserver(entries => {
     reveal.unobserve(entry.target);
   }
 });
-for (const block of document.querySelectorAll('article, .demo, .timeline > div, .split h2, .skills > div, .bio, .channels')) {
+for (const block of document.querySelectorAll('article, .timeline > div, .split h2, .skills > div, .bio, .channels')) {
   reveal.observe(block);
 }

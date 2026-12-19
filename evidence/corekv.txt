@@ -1,0 +1,8 @@
+CoreKV 918250a38ed4d164ec2d12c41c729877239bcedc
+Linux, isolated loopback, C++20 Release build
+
+SET acknowledged: 10,000/10,000
+SIGKILL confirmed. Restarting with the same write-ahead log.
+GET matched original value: 10,000/10,000
+CoreKV listening on port 7379, WAL at /tmp/corekv-recovery-sgmnovhk/corekv.wal, recovered 10000 record(s), 10000 key(s)
+CoreKV shutdown complete

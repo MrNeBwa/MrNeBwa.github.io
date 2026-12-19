@@ -1,0 +1,81 @@
+@font-face { font-family: Inter; font-weight: 100 900; src: url(../assets/fonts/inter-latin.woff2); font-display: swap }
+@font-face { font-family: Inter; font-weight: 100 900; src: url(../assets/fonts/inter-cyrillic.woff2); unicode-range: U+0400-045F; font-display: swap }
+@font-face { font-family: JetBrains; font-weight: 100 800; src: url(../assets/fonts/jetbrains-mono-latin.woff2); font-display: swap }
+* { box-sizing: border-box }
+:root { color-scheme: dark; --mint: #72edcf; --muted: #bebfd4; --line: #2a2a43; --mono: JetBrains, monospace }
+body { margin: auto; width: min(94%, 1024px); font: 15px/1.6 Inter, sans-serif; background: #090915; color: #f8f6ff; padding: 0 0 60px }
+a { color: #c4a4ff; text-decoration: none }
+button, select { font: inherit; background: #19192b; color: inherit; border: 1px solid #42435c; border-radius: 8px; padding: 8px 14px; cursor: pointer }
+a:hover { color: white }
+button:hover, select:hover { border-color: var(--mint) }
+:focus-visible { outline: 3px solid #cba5ff; outline-offset: 3px }
+:disabled { opacity: .65; cursor: wait }
+header, header div, .brand, .bar, .heading, .bottom, .file { display: flex; gap: 14px; align-items: center }
+header, .heading, .file { justify-content: space-between }
+header { padding: 20px 0 }
+header button { font: 14px var(--mono) }
+.brand { color: white; font: bold 21px var(--mono); gap: 8px }
+.brand span { padding-left: 12px; color: var(--muted); font: 14px Inter,sans-serif }
+.intro {
+  background: linear-gradient(90deg, #121528 25%, #121528ec 40%, #1017281a 80%), url(../assets/art/tracefold.webp) right 40% / 58% auto no-repeat;
+  padding: 30px 34px;
+  border-radius: 18px;
+  border: 1px solid #244651;
+}
+small { color: var(--mint); font: 600 14px var(--mono) }
+h1 { margin: 4px 0; font-size: clamp(36px,5vw,54px); line-height: 1.15; letter-spacing: -.05em }
+p { color: var(--muted); margin: 10px 0 0 }
+.intro p { width: 49%; text-wrap: pretty; color: #dbdbea }
+.inputs { position: relative; margin: 24px 0 }
+.bar label, h2 { font-weight: 620; font-size: 19px; margin: 0; letter-spacing: -.02em }
+#run { background: var(--mint); color: #072321; border-color: transparent; font-weight: 650 }
+#run:hover { background: #9af9df }
+#custom { margin: 18px 0 0; color: var(--muted) }
+textarea { display: block; width: 100%; background: #10101e; border: 1px solid #434359; padding: 12px; border-radius: 10px; font: 14px/1.6 var(--mono); resize: vertical; margin: 12px 0 }
+.file { flex-wrap: wrap }
+input { max-width: 100% }
+#message { font-size: 14px; overflow-wrap: anywhere }
+#message.error, #errors { color: #ff9aab }
+dl { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; margin: 22px 0 30px }
+dl div, .table { border-radius: 12px; background: #121222; border: 1px solid var(--line); overflow: hidden }
+dl div { padding: 15px 20px }
+dt, th { font-size: 14px; font-weight: 500; color: var(--muted) }
+dd { font-size: clamp(20px,3vw,30px); letter-spacing: -.03em; margin: 2px 0 0; font-weight: 650; overflow-wrap: anywhere }
+#tail, b, [aria-pressed=true] { color: var(--mint) }
+.heading { margin: 15px 0 }
+.tabs { display: flex; gap: 5px }
+.tabs button { font: 14px var(--mono); padding: 7px 12px }
+[aria-pressed=true] { border-color: #358e80; background: #12282e }
+.table { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; font: 14px var(--mono) }
+th, td { padding: 14px 18px; text-align: right; overflow-wrap: anywhere }
+th { background: #1a1b30; font-family: Inter,sans-serif }
+th:first-child, td:first-child { width: 35%; text-align: left }
+th:last-child { width: 39% }
+td { border-top: 1px solid var(--line) }
+td:last-child { display: grid; align-items: center; grid-template-columns: 1fr minmax(78px,auto); gap: 6px }
+td span { display: block; height: 8px; border-radius: 5px; background: #262740 }
+td span::before { content: ''; display: block; width: var(--value); height: 100%; border-radius: inherit; background: linear-gradient(90deg,#9673ff,#4be5c2) }
+#note, .bottom, .file { font-size: 14px }
+.bottom { margin-top: 18px }
+@media(max-width: 750px) {
+  .intro { padding: 24px 20px; background-size: cover,cover; background-position: center; background-image: linear-gradient(90deg,#090d21f7 5%,#090d21d9 48%,#1016234d),url(../assets/art/tracefold.webp) }
+  .intro p { width: 86% }
+  .brand { font-size: 17px }
+  header, header div { gap: 9px }
+  .brand span { padding-left: 0; font-size: 12px }
+  header button { padding: 6px }
+  header a { font-size: 13px }
+  .bar, .heading { flex-wrap: wrap; gap: 8px }
+  .bar label { flex-basis: 100% }
+  select, #run { font-size: 13px; padding: 9px 7px; flex-grow: 1 }
+  dl { grid-template-columns: repeat(2,1fr); gap: 8px }
+  dl div { padding: 10px }
+  td span { display: none }
+  td:last-child { display: table-cell }
+  th, td { font-size: 12px; padding: 10px 6px }
+  th:first-child { width: 41% }
+  th:nth-child(2) { width: 21% }
+  th:last-child { width: 23% }
+}
+@media(max-width: 380px) { .brand { font-size: 0; gap: 4px } }

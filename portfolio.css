@@ -68,7 +68,7 @@ header {
 }
 header.solid, header.expanded { background: #0a091aef; backdrop-filter: blur(18px) }
 .bar, .brand, nav, .actions, .language, .button, .buttons, .social, .place, .status,
-.section-heading, h2, .text-link, .details a, .tags, .demo, .email, .email a, .other, footer, footer a, .file {
+.section-heading, h2, .text-link, .details a, .tags, .email, .email a, .other, footer, footer a, .file {
   display: flex;
   align-items: center;
 }
@@ -98,7 +98,7 @@ nav a[aria-current] { color: var(--accent) }
 }
 .button:hover { color: white; border-color: var(--accent); background: #2c2248; transform: translateY(-2px) }
 .button:active { transform: translateY(1px) }
-.resume { min-height: 40px; padding: 0 17px; font-size: 14px; border-color: #7960ac; gap: 8px; background: #21173588 }
+.resume { min-height: 40px; padding: 0 17px; font-size: 14px; border-color: #7960ac; gap: 8px; background: #241e3e88 }
 .resume svg { width: 17px; height: 17px }
 .menu { display: none }
 
@@ -106,7 +106,7 @@ nav a[aria-current] { color: var(--accent) }
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: clamp(608px, 46vw, 762px);
+  min-height: clamp(600px, 45vw, 732px);
   display: grid;
   align-items: center;
   padding-block: calc(var(--bar) + 52px) 68px;
@@ -138,10 +138,20 @@ nav a[aria-current] { color: var(--accent) }
   40% { opacity: 1; transform: translate(10px, -20px) }
   100% { transform: translate(-8px, -60px) }
 }
-.status { gap: 11px; font-size: 14px; color: #d3d4e4; font-weight: 500 }
-.status::before { content: ""; width: 8px; height: 8px; margin-left: 3px; background: #4be6a2; box-shadow: 0 0 0 4px #4be6a217, 0 0 14px #4be6a25c; border-radius: 50% }
+.availability { display: flex; align-items: center; gap: 18px }
+.status {
+  gap: 10px;
+  padding: 5px 13px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #7ef0bf;
+  background: #14403755;
+  border: 1px solid #45dd9f45;
+  border-radius: 20px;
+}
+.status::before { content: ""; width: 8px; height: 8px; margin-left: 1px; background: #4be6a2; box-shadow: 0 0 0 4px #4be6a217, 0 0 14px #4be6a25c; border-radius: 50% }
 h1 {
-  margin: 17px 0 12px -0.055em;
+  margin: 21px 0 12px -0.055em;
   font-size: clamp(52px, 5.2vw, 76px);
   line-height: 1.1;
   font-weight: 760;
@@ -155,15 +165,15 @@ h1::after { content: ""; display: inline-block; width: .43em; height: .093em; ma
 .buttons { margin-top: 30px; gap: 14px }
 .primary { background: linear-gradient(115deg,#8450f5,#753fdf); border-color: #a171ff; box-shadow: 0 4px 26px #7736e12e, inset 0 1px #ffffff18; gap: 14px }
 .primary:hover { background: #935bff; box-shadow: 0 5px 22px #7736e14a }
-.social { gap: 21px; margin-top: 27px; color: #c3c0d8 }
-.social a { display: grid; place-items: center; height: 36px }
+.social { gap: 24px; margin-top: 25px; color: #c3c0d8; font-size: 14px; font-weight: 510 }
+.social a { display: flex; align-items: center; gap: 8px; height: 36px }
 .social a:hover { transform: translateY(-2px) }
-.social svg { width: 23px; height: 23px }
-.place { gap: 6px; border-left: 1px solid #49445f; padding-left: 19px; color: #b7b4ca; font-size: 14px; line-height: 20px }
+.social svg { width: 21px; height: 21px }
+.place { gap: 6px; color: #c9c4dd; font-size: 14px; line-height: 20px }
 .place svg { width: 17px; height: 17px }
 
 /* Work */
-.projects { padding: 54px 0 78px }
+.projects { padding: 38px 0 65px }
 .section-heading { justify-content: space-between; gap: 18px; margin-bottom: 30px }
 h2 { font-size: clamp(28px, 2.55vw, 38px); line-height: 1.2; letter-spacing: -.04em; font-weight: 700; gap: 14px }
 h2 svg { width: 1.03em; height: 1.03em; fill: #ae86ff; stroke: none; shape-rendering: crispEdges }
@@ -172,7 +182,7 @@ h2 svg { width: 1.03em; height: 1.03em; fill: #ae86ff; stroke: none; shape-rende
 .text-link:hover { color: #dbc8ff }
 .text-link:hover svg:last-child { transform: translate(2px,-2px) }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px }
-article, .demo {
+article {
   border-radius: 16px;
   background: var(--panel);
   border: 1px solid var(--border);
@@ -186,16 +196,71 @@ article:hover img { transform: scale(1.035) }
 h3 { font-weight: 650; letter-spacing: -.025em; font-size: 22px; line-height: 1.35 }
 .details a { gap: 8px; justify-content: space-between }
 .details a::before { content: ""; position: absolute; inset: 0; border-radius: 15px }
-.details svg { color: var(--accent) }
-.details p, .demo p, .split p, dialog p { color: var(--muted); line-height: 1.67; margin-top: 12px }
-.details p, .demo p { font-size: 15px }
+.details svg { color: var(--tone) }
+.details p, .split p, dialog p { color: var(--muted); line-height: 1.67; margin-top: 12px }
+.details p { font-size: 15px }
 .tags { gap: 7px; padding: 22px 0 0; list-style: none; flex-wrap: wrap; margin-top: auto }
 .tags li { padding: 5px 9px; color: #c9afff; background: #a57bff17; border-radius: 6px; font: 500 12px var(--mono) }
-.demo { margin-top: 24px; padding: 24px; gap: 20px }
-.demo > .shot { width: 135px; flex: none }
-.demo h3 { font-size: 19px }
-.demo p { margin-top: 4px }
-.demo a { margin-left: auto; flex: none }
+.live {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 11px;
+  background: #061919ef;
+  color: #9af9d8;
+  border: 1px solid #58dbba7a;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 620;
+}
+.live svg { width: 13px; height: 13px }
+.live:hover { color: #0c2123; background: #72edcf }
+article { --tone: #bda2ff }
+.trace-card { --tone: #70ebce }
+.profiler-card { --tone: #ffba8d }
+article:hover, article:focus-within { border-color: var(--tone) }
+.result {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 560;
+  line-height: 1.45;
+  color: var(--tone);
+  margin-top: 20px;
+  padding-top: 17px;
+  border-top: 1px solid var(--border);
+}
+.result svg { width: 17px; height: 17px; background: color-mix(in srgb, currentColor 12%, transparent); border-radius: 50% }
+.other-work { margin-top: 30px }
+.other-work summary {
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-weight: 550;
+  width: fit-content;
+  margin: auto;
+  padding: 7px 12px;
+  color: #cdc9de;
+}
+.other-work summary::-webkit-details-marker { display: none }
+.other-work small { font: 13px var(--mono); color: var(--accent) }
+.other-work summary:hover { color: white }
+.other-work summary svg { width: 16px; height: 16px; transition: transform .2s }
+.other-work[open] summary svg { transform: rotate(180deg) }
+.other-work .cards { margin-top: 25px }
+.cover .shot { position: relative; z-index: 2; border: 0; border-radius: 0; width: 100% }
+.cover .shot img { aspect-ratio: 16/9; object-fit: cover }
+.bio p.education { margin-top: 24px }
+.evidence { margin-top: 18px; display: flex; gap: 12px 24px; flex-wrap: wrap; font-size: 15px; color: var(--accent) }
+.evidence a:hover { color: white }
 .split { display: grid; grid-template-columns: 31% 1fr; gap: 36px; border-top: 1px solid var(--border); padding-block: 76px }
 .split > h2 { align-self: start }
 .timeline > div { position: relative; padding-left: 30px }
@@ -281,6 +346,7 @@ dialog .button { margin-top: 26px; width: fit-content }
   h1 { font-size: 5.9vw }
   .role { font-size: 2.12vw }
   .details { padding: 15px }
+  .result { font-size: 12px }
   .details h3 { font-size: 17px }
   .details p { font-size: 14px }
   .split { grid-template-columns: 1fr; gap: 30px; padding-block: 55px }
@@ -300,7 +366,9 @@ dialog .button { margin-top: 26px; width: fit-content }
   }
   .sky i:nth-child(4) { left: 80% }
   .sky i:nth-child(5) { left: 18% }
-  .status { font-size: 13px }
+  .status { flex-shrink: 0; font-size: 12px; padding: 4px 10px }
+  .availability { gap: 12px }
+  .other-work { margin-top: 0 }
   h1 { font-size: min(9.25vw, 58px); margin-block: 18px 10px }
   .role { font-size: min(4.02vw, 21px) }
   .intro p { width: 100%; max-width: 490px; margin-top: 16px; font-size: 16px }
@@ -308,7 +376,7 @@ dialog .button { margin-top: 26px; width: fit-content }
   .buttons .button { font-size: 15px; padding-inline: 18px; min-height: 47px; gap: 9px }
   .social { gap: 18px; margin-top: 18px }
   .social svg { width: 21px; height: 21px }
-  .place { padding-left: 15px; font-size: 13px }
+  .place { font-size: 13px }
   .place svg { width: 16px; height: 16px }
   .projects { padding-block: 32px 48px; display: grid; gap: 20px }
   .section-heading { display: contents }
@@ -316,12 +384,10 @@ dialog .button { margin-top: 26px; width: fit-content }
   h2 { font-size: clamp(23px, 6.55vw, 30px); gap: 10px }
   .cards { grid-template-columns: 1fr; gap: 22px }
   .details { padding: 20px }
+  .result { font-size: 13px }
   .details h3 { font-size: 21px }
   .details p { font-size: 15px }
   .tags li { padding-inline: 9px }
-  .demo { margin-top: 0; align-items: flex-start; flex-direction: column; padding: 20px; gap: 15px }
-  .demo > .shot { width: 100% }
-  .demo a { margin-left: 0 }
   .split { padding-block: 48px }
   .skills div { grid-template-columns: 1fr; gap: 3px }
   .timeline > div { padding-left: 23px }
@@ -347,14 +413,19 @@ dialog .button { margin-top: 26px; width: fit-content }
   .intro p { font-size: 15px }
   .buttons .button { font-size: 14px; padding-inline: 13px; gap: 8px }
   .buttons svg { width: 17px; height: 17px }
-  .social { gap: 15px }
+  .social { gap: 16px; font-size: 13px }
+  .social a { gap: 6px }
+  .social svg { width: 18px; height: 18px }
 }
 @media (max-width: 365px) {
   .brand { font-size: 18px; gap: 5px }
   .brand img { width: 25px }
   .resume svg { display: none }
   .buttons .button { padding-inline: 10px; font-size: 13px }
-  .place { font-size: 12px; padding-left: 10px }
+  .place { font-size: 11px }
+  .availability { gap: 8px }
+  .status { font-size: 11px; gap: 7px; padding: 4px 8px }
+  .social a { font-size: 12px; gap: 5px }
   .social { gap: 12px }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -457,7 +528,7 @@ figcaption { margin-top: 9px; font-size: 13px; color: #bcb5d2; text-align: cente
   10%, 100% { opacity: 0; transform: translate(-185px,107px) rotate(-30deg) }
 }
 @keyframes enter { from { opacity: 0; translate: 0 14px } to { opacity: 1; translate: 0 0 } }
-@keyframes blink { 0%, 45%, 100% { opacity: 1 } 50%, 95% { opacity: .14 } }
+@keyframes blink { 0%, 45%, 100% { opacity: 1 } 50%, 95% { opacity: .4 } }
 @keyframes open { from { opacity: 0; transform: scale(.98) translateY(6px) } }
 @keyframes pulse { 0%, 100% { box-shadow: 0 0 0 4px #4be6a217 } 50% { box-shadow: 0 0 0 7px #4be6a207, 0 0 15px #4be6a294 } }
 @keyframes bounce { 50% { transform: translateY(3px) } }

@@ -5,7 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#09091a">
   <title>Yuriy Tsimashenka — Backend Developer | Go, C++ &amp; Python</title>
-  <meta name="description" content="Backend developer based in Minsk. Go, C++ and Python. Freelancing since 2024, currently porting C++ tools to Go. Explore projects, code, experience and résumé.">
+  <meta name="description" content="Backend developer based in Minsk. Go, C++ and Python. Explore a Go log analyzer, a C++ database recovery test and a Python profiling dashboard.">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Yuriy Tsimashenka",
+      "alternateName": ["Юрий Тимошенко", "NeBwa"],
+      "jobTitle": "Backend Developer",
+      "url": "https://nebwa.me/",
+      "sameAs": ["https://github.com/MrNeBwa", "https://www.linkedin.com/in/nebwa/"],
+      "knowsAbout": ["Go", "C++", "Python", "REST APIs", "PostgreSQL", "Linux"]
+    }
+  </script>
   <link rel="canonical" href="https://nebwa.me/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Yuriy Tsimashenka · Backend Developer">
@@ -15,8 +27,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="nebwa.svg" type="image/svg+xml">
   <link rel="preload" href="assets/art/horizon.webp" as="image">
-  <link rel="stylesheet" href="portfolio.css">
-  <script src="portfolio.js" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=3">
+  <script src="portfolio.js?v=3" defer></script>
 </head>
 <body id="top">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -34,6 +46,8 @@
     <symbol id="user" viewBox="0 0 24 24"><path d="M9 2h6v2h2v6h-2v2H9v-2H7V4h2zM7 14h10v2h3v2h2v4H2v-4h2v-2h3z"/></symbol>
     <symbol id="bubble" viewBox="0 0 24 24"><path d="M2 3h20v15H9v2H7v2H5v-4H2z"/><path d="M6 10h2v2H6zm5 0h2v2h-2zm5 0h2v2h-2z" fill="#261441"/></symbol>
     <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" stroke-width="2.5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8z" fill="currentColor"/></symbol>
     <symbol id="picture" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8" cy="9" r="1.5"/><path d="m3 17 5-4 3 2 5-6 5 6"/></symbol>
   </svg>
 
@@ -70,19 +84,21 @@
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg>
       </button>
       <div class="wrap intro">
-        <div class="status" data-ru="Открыт к предложениям">Open to opportunities</div>
+        <div class="availability">
+          <span class="status" data-ru="Ищу работу">Open to work</span>
+          <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Минск · Удалённо / гибрид">Minsk · Remote or hybrid</span></span>
+        </div>
         <h1 id="name" data-ru="Юрий Тимошенко">Yuriy Tsimashenka</h1>
         <div class="role"><b data-ru="Бэкенд-разработчик">Backend Developer</b> <span>·</span> Go <span>/</span> C++ <span>/</span> Python</div>
-        <p data-ru="В разработке с 2024 года. Среди моих проектов — REST API, хранилище данных и профилировщик. Сейчас переношу серверные инструменты с C++ на Go.">Since 2024, I’ve built REST APIs, a key-value store and a profiler. I’m now porting backend tools from C++ to Go to improve performance.</p>
+        <p data-ru="С 2024 года пишу серверный код. Сейчас переношу инструменты с C++ на Go. В своих проектах разбираюсь, почему тормозят API и как восстанавливать данные после сбоев.">I build APIs and developer tools. I’ve freelanced since 2024 and currently port C++ tools to Go for a client.</p>
         <div class="buttons">
           <a class="button primary" href="#projects"><span data-ru="Мои проекты">View projects</span><svg aria-hidden="true"><use href="#down"/></svg></a>
           <a class="button" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg><span data-ru="Связаться">Get in touch</span></a>
         </div>
         <div class="social">
-          <a href="https://github.com/MrNeBwa" aria-label="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg></a>
-          <a href="https://t.me/INeBwa" aria-label="Telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg></a>
-          <a href="https://www.linkedin.com/in/nebwa/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg></a>
-          <span class="place"><svg aria-hidden="true"><use href="#pin"/></svg><span data-ru="Минск, Беларусь">Minsk, Belarus</span></span>
+          <a href="https://github.com/MrNeBwa" aria-label="GitHub" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#github"/></svg>GitHub</a>
+          <a href="https://t.me/INeBwa" aria-label="Telegram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram</a>
+          <a href="https://www.linkedin.com/in/nebwa/" aria-label="LinkedIn" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#linkedin"/></svg>LinkedIn</a>
         </div>
       </div>
     </section>
@@ -90,17 +106,40 @@
     <section class="wrap projects" id="projects">
       <div class="section-heading">
         <h2><svg aria-hidden="true"><use href="#folder"/></svg><span data-ru="Избранные проекты">Selected projects</span></h2>
-        <a class="text-link" href="https://github.com/MrNeBwa?tab=repositories" target="_blank" rel="noopener"><span data-ru="Все на GitHub">All on GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <a class="text-link" href="https://github.com/MrNeBwa?tab=repositories" target="_blank" rel="noopener"><span data-ru="Все репозитории">All repositories</span><svg aria-hidden="true"><use href="#external"/></svg></a>
       </div>
       <div class="cards">
-        <article>
-          <div class="cover"><img src="assets/art/core.webp" width="880" height="495" alt=""><span class="count" aria-hidden="true"><svg><use href="#picture"/></svg>1</span></div>
+        <article class="trace-card">
+          <div class="cover"><img src="assets/art/tracefold.webp" width="880" height="495" alt=""><a class="live" href="tracefold/"><svg aria-hidden="true"><use href="#play"/></svg><span data-ru="Демо">Live demo</span></a></div>
           <div class="details">
-            <h3><a href="https://github.com/MrNeBwa/CoreKV" data-open="core" target="_blank" rel="noopener">CoreKV<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
-            <p data-ru="Хранилище «ключ — значение» в оперативной памяти. После перезапуска восстанавливает данные из журнала.">A C++ key-value server that works with redis-cli. A write-ahead log restores in-memory data after restarts.</p>
-            <ul class="tags"><li>C++20</li><li>Linux</li><li>epoll</li><li>TCP</li></ul>
+            <h3><a href="https://github.com/MrNeBwa/MrNeBwa.github.io/tree/gh-pages/tracefold" data-open="trace" target="_blank" rel="noopener">Tracefold<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-ru="Анализатор HTTP-логов находит медленные маршруты и ошибки сервера. Один код на Go работает в терминале и браузере.">Find slow API routes and server errors in HTTP logs. Run the same Go analyzer in a terminal or in your browser.</p>
+            <ul class="tags"><li>Go</li><li>WebAssembly</li><li>CLI</li></ul>
+            <div class="result"><svg aria-hidden="true"><use href="#check"/></svg><span data-ru="Проверено на 100 000 тестовых запросов">Tested on 100,000 sample requests</span></div>
           </div>
         </article>
+        <article class="core-card">
+          <div class="cover"><img src="assets/art/core.webp" width="880" height="495" alt=""></div>
+          <div class="details">
+            <h3><a href="https://github.com/MrNeBwa/CoreKV" data-open="core" target="_blank" rel="noopener">CoreKV<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-ru="Сервер хранит данные в памяти и записывает изменения в журнал на диске. Поддерживает redis-cli и срок жизни ключей.">A key-value server that keeps data in memory and logs writes to disk. Connect with redis-cli and set key expiry times.</p>
+            <ul class="tags"><li>C++20</li><li>Linux</li><li>epoll</li><li>TCP</li></ul>
+            <div class="result"><svg aria-hidden="true"><use href="#check"/></svg><span data-ru="10 000 ключей восстановлено после сбоя">10,000 keys recovered after a crash</span></div>
+          </div>
+        </article>
+        <article class="profiler-card">
+          <div class="cover"><img src="assets/art/profiler.webp" width="880" height="495" alt=""></div>
+          <div class="details">
+            <h3><a href="https://github.com/MrNeBwa/CppPerfTest" data-open="profiler" target="_blank" rel="noopener">CppPerfTrack<svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-ru="Измеряет время выполнения команды, процессорное время и пиковый расход памяти. Строит графики в Python.">Measure runtime, CPU time and peak memory for a command. Compare runs in a Python dashboard.</p>
+            <ul class="tags"><li>C++17</li><li>Python</li><li>Matplotlib</li></ul>
+            <div class="result"><svg aria-hidden="true"><use href="#check"/></svg><span data-ru="20 запусков на 4 объёмах данных">20 runs across 4 input sizes</span></div>
+          </div>
+        </article>
+      </div>
+      <details class="other-work">
+        <summary><span data-ru="Ещё проекты">More projects</span><small>03</small><svg aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="cards">
         <article>
           <div class="cover"><img src="assets/art/city.webp" width="880" height="495" alt=""><span class="count" aria-hidden="true"><svg><use href="#picture"/></svg>1</span></div>
           <div class="details">
@@ -117,15 +156,16 @@
             <ul class="tags"><li>Kotlin</li><li>Android</li><li>whisper.cpp</li></ul>
           </div>
         </article>
-      </div>
-      <div class="demo">
-        <button type="button" class="shot" aria-label="Enlarge flowchart editor screenshot" data-label-ru="Увеличить скриншот редактора блок-схем"><img src="assets/screens/flow.png" loading="lazy" alt="C++ flowchart editor" data-alt-ru="Редактор блок-схем C++" width="1500" height="840"></button>
-        <div>
-          <h3 data-ru="Генератор блок-схем C++">C++ flowchart generator</h3>
-          <p data-ru="Преобразует код в блок-схему по ГОСТ. Блоки и связи можно редактировать прямо в браузере.">Turn C++ code into an editable flowchart in your browser. The editor is in Russian.</p>
+        <article>
+          <div class="cover"><button type="button" class="shot" aria-label="Enlarge flowchart editor screenshot" data-label-ru="Увеличить скриншот редактора блок-схем"><img src="assets/screens/flow.png" loading="lazy" alt="C++ flowchart editor" data-alt-ru="Редактор блок-схем C++" width="1500" height="840"></button></div>
+          <div class="details">
+            <h3><a href="flowchart.html" target="_blank" rel="noopener"><span data-ru="Блок-схемы C++">C++ flowcharts</span><svg aria-hidden="true"><use href="#external"/></svg></a></h3>
+            <p data-ru="Загрузи исходный код на C++, отредактируй блок-схему и сохрани её в PNG.">Turn C++ code into a flowchart in the browser, edit the blocks and export a PNG. The editor is in Russian.</p>
+            <ul class="tags"><li>React</li><li>TypeScript</li><li>React Flow</li></ul>
+          </div>
+        </article>
         </div>
-        <a class="text-link" href="flowchart.html" target="_blank" rel="noopener"><span data-ru="Открыть демо">Try the demo</span><svg aria-hidden="true"><use href="#external"/></svg></a>
-      </div>
+      </details>
     </section>
 
     <section class="wrap split" id="experience">
@@ -134,8 +174,8 @@
         <div>
           <div class="period" data-ru="Сентябрь 2026 — сейчас · Частичная занятость">Sep 2026 — Present · Part-time contract</div>
           <h3 data-ru="Бэкенд-разработчик · Go и C++">Backend Developer · Go &amp; C++</h3>
-          <p data-ru="Переношу серверные инструменты с C++ на Go. Нахожу самые затратные по времени операции в исходной реализации и оптимизирую их при переносе.">I identify which operations take the most time in existing C++ tools and optimize those code paths as I rewrite them in Go.</p>
-          <small data-ru="Заказчик и детали проекта под NDA">Client and project details covered by NDA</small>
+          <p data-ru="Переношу серверные инструменты с C++ на Go. Нахожу самые затратные по времени операции в исходной реализации и оптимизирую их при переносе.">I work on backend tools for a private client. I identify the most time-consuming operations in the C++ implementation and optimize those paths as I migrate them to Go.</p>
+          <small data-ru="Заказчик и детали проекта под NDA">Client name and project details covered by NDA</small>
         </div>
         <div>
           <div class="period" data-ru="2024 — сейчас · Фриланс">2024 — Present · Freelance</div>
@@ -151,7 +191,7 @@
         <div><dt data-ru="Языки">Languages</dt><dd>Go, C++17/20, Python, SQL, Bash, Kotlin</dd></div>
         <div><dt data-ru="Бэкенд">Backend</dt><dd>REST, FastAPI, Pydantic, SQLAlchemy, Spring Boot, Ktor</dd></div>
         <div><dt data-ru="Базы данных">Storage</dt><dd>PostgreSQL, Redis, SQLite</dd></div>
-        <div><dt data-ru="Системное ПО">Systems</dt><dd>Linux, TCP/IP, epoll, <span data-ru="многопоточность">multithreading</span>, OpenGL</dd></div>
+        <div><dt data-ru="Системное ПО">Systems</dt><dd>Linux, TCP/IP, epoll, WebAssembly, <span data-ru="многопоточность">multithreading</span>, OpenGL</dd></div>
         <div><dt data-ru="Инструменты">Tools</dt><dd>Docker, GitHub Actions, Git, CMake, GCC, GDB</dd></div>
       </dl>
     </section>
@@ -159,9 +199,10 @@
     <section class="wrap split" id="about">
       <h2><svg aria-hidden="true"><use href="#user"/></svg><span data-ru="Обо мне">About me</span></h2>
       <div class="bio">
-        <p data-ru="Я Юрий, разработчик из Минска. Учусь на программной инженерии в Белорусском государственном университете информатики и радиоэлектроники (БГУИР). Планирую выпуститься в 2029 году.">I’m Yuriy, a developer based in Minsk. I study software engineering at the Belarusian State University of Informatics and Radioelectronics (BSUIR). I’m due to graduate in 2029.</p>
-        <p data-ru="Мне интересно, на что программа тратит время. Иногда ответ кроется в расположении данных в памяти, иногда в том, как сервер ждёт ответа от сети. Чтобы проверять догадки, пишу свои инструменты. Например, CppPerfTrack измеряет общее и процессорное время работы программы, а также пиковый расход памяти.">I like finding out where a program spends its time. Sometimes that means looking at how data sits in memory, sometimes at how a server waits for a socket. I build small tools to test my ideas, like CppPerfTrack, which measures runtime, CPU time and memory use.</p>
-        <a class="text-link" href="https://github.com/MrNeBwa/CppPerfTest" target="_blank" rel="noopener"><span data-ru="CppPerfTrack на GitHub">CppPerfTrack on GitHub</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <p data-ru="Я Юрий, разработчик из Минска. В коде меня больше всего интересуют задержки и надёжность. Например, что произойдёт, если сервер подтвердит запись и сразу упадёт?">I’m Yuriy, a developer based in Minsk. I like putting assumptions about reliability to the test. If a database acknowledges a write and crashes a moment later, will the value still be there?</p>
+        <p data-ru="Тест восстановления CoreKV записывает 10 000 ключей и завершает процесс сервера. После принудительной остановки процесса и перезапуска из журнала восстановились все значения.">The recovery test for CoreKV writes 10,000 keys and kills the server process. On restart, the server replayed its log and every value matched.</p>
+        <a class="text-link" href="evidence/corekv.txt" target="_blank" rel="noopener"><span data-ru="Результаты проверки">See the recovery test output</span><svg aria-hidden="true"><use href="#external"/></svg></a>
+        <p class="education" data-ru="Изучаю программную инженерию в Белорусском государственном университете информатики и радиоэлектроники (БГУИР). Планирую выпуститься в 2029 году.">I study software engineering at the Belarusian State University of Informatics and Radioelectronics (BSUIR). I expect to graduate in 2029.</p>
         <p class="languages" data-ru="Русский · родной　 /　 Английский · C2">Russian · Native　 /　 English · C2</p>
       </div>
     </section>
@@ -170,7 +211,7 @@
       <div class="wrap split">
         <div>
           <h2><svg aria-hidden="true"><use href="#bubble"/></svg><span data-ru="Контакты">Contact</span></h2>
-          <p data-ru="Рассматриваю удалённую работу и гибрид в Минске. Удобнее всего написать мне в Telegram.">Hiring a backend developer? I’m open to remote roles and hybrid work in Minsk. Reach me by email or Telegram.</p>
+          <p data-ru="Рассматриваю удалённую работу и гибрид в Минске. Удобнее всего написать мне в Telegram.">I’m looking for a backend role, remote or hybrid in Minsk. Email me or send a Telegram message to arrange a call.</p>
         </div>
         <div class="channels">
           <a class="text-link" href="https://t.me/INeBwa" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#telegram"/></svg>Telegram @INeBwa<svg aria-hidden="true"><use href="#external"/></svg></a>
@@ -206,6 +247,23 @@
   <dialog id="project" aria-labelledby="project-title">
     <form method="dialog"><button class="close" aria-label="Close" data-label-ru="Закрыть">×</button></form>
     <h2 id="project-title"></h2>
+    <div id="trace" hidden>
+      <p data-ru="Какой маршрут замедляет оформление заказа? Tracefold группирует HTTP-запросы по методу и шаблону пути. Для каждого маршрута он считает ошибки 5xx и задержки p50, p95 и p99.">Which endpoint is slowing down checkout? Tracefold groups HTTP requests by method and route, counts 5xx responses and computes p50, p95 and p99 latency for each group.</p>
+      <p data-ru="Утилита командной строки и веб-версия используют одно ядро на Go. В браузере оно работает через WebAssembly в отдельном потоке. Логи остаются на устройстве.">The CLI and browser share one Go implementation. In the browser, a worker runs WebAssembly so the page stays responsive and logs stay on your device.</p>
+      <p data-ru="В демо есть набор из 100 000 синтетических запросов. Можно подставить собственный NDJSON. Для точных перцентилей хранятся все измерения, поэтому в браузере действует лимит 16 МиБ.">Try 100,000 synthetic requests or load your own NDJSON. Exact percentiles require retaining individual durations, so the browser limits input to 16 MiB.</p>
+      <a class="text-link evidence" href="tracefold/"><svg aria-hidden="true"><use href="#play"/></svg><span data-ru="Запустить демо">Open interactive demo</span></a>
+    </div>
+    <div id="profiler" hidden>
+      <figure>
+        <div class="screens">
+          <button type="button" class="shot" aria-label="Enlarge profiling results" data-label-ru="Увеличить результаты профилирования"><img src="assets/screens/profiler.png" width="1728" height="720" loading="lazy" alt="Execution time and peak memory for 250,000 to one million numbers" data-alt-ru="Время выполнения и пиковая память для выборок от 250 тысяч до миллиона чисел"></button>
+        </div>
+        <figcaption data-ru="Четыре размера выборки. На графике показан запуск с медианным временем из пяти для каждого размера.">Four input sizes, with the median-time run of five shown for each.</figcaption>
+      </figure>
+      <p data-ru="Утилита на C++ запускает команду, измеряет время и пиковое потребление памяти и пишет данные в JSON. Скрипт на Python строит графики для сравнения запусков.">A C++ CLI runs a command and records elapsed time, CPU time and peak memory in JSON. A Python dashboard plots the results side by side.</p>
+      <p data-ru="Эксперимент включал 20 локальных запусков Python с генерацией и сортировкой от 250 тысяч до миллиона чисел. Время включает запуск интерпретатора.">The experiment covers 20 local runs generating and sorting 250,000 to one million numbers in Python. Timings include interpreter startup and input generation.</p>
+      <div class="evidence"><a href="evidence/trials.json" target="_blank" rel="noopener" data-ru="Все измерения ↗">Raw data ↗</a><a href="evidence/benchmark.py" download data-ru="Скачать скрипт ↓">Download test ↓</a></div>
+    </div>
     <div id="core" hidden>
       <figure>
         <div class="screens">
@@ -216,6 +274,8 @@
       <p data-ru="CoreKV — сервер под Linux, который хранит данные в памяти. Через redis-cli можно записывать и читать значения, а также задавать срок жизни ключей.">CoreKV is a Linux server that stores data in RAM. You can connect with redis-cli to write and retrieve keys and set expiry times.</p>
       <p data-ru="За соединениями следит один цикл событий на epoll. Я разделил хеш-таблицу на 64 части с отдельными блокировками. Пока идёт запись в одну часть, остальные остаются доступны.">A single event loop uses epoll to handle connections. I split the hash table into 64 shards, each with its own lock, so writing to one shard leaves the others available.</p>
       <p data-ru="По умолчанию сервер подтверждает операцию только после записи изменения в журнал на диске. При запуске он заново применяет записи и восстанавливает таблицу.">By default, the server writes each change to a log on disk before confirming the operation. On startup it replays the log to rebuild the table.</p>
+      <p data-ru="Проверка на Linux прошла успешно. После 10 000 подтверждённых записей процесс завершили сигналом SIGKILL. При перезапуске все 10 000 значений совпали с исходными.">In a Linux recovery test the server acknowledged 10,000 writes before SIGKILL stopped the process. After restart, all 10,000 values matched the originals.</p>
+      <div class="evidence"><a href="evidence/corekv.txt" target="_blank" rel="noopener" data-ru="Результат проверки ↗">Test output ↗</a><a href="evidence/verify_recovery.py" download data-ru="Скачать проверку ↓">Download test ↓</a></div>
     </div>
     <div id="city" hidden>
       <figure>

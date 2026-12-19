@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090915">
+  <title>Tracefold — HTTP latency analyzer · NeBwa</title>
+  <meta name="description" content="Inspect HTTP logs, compare p50, p95 and p99 latency by route, and count server errors. Runs locally with Go and WebAssembly.">
+  <link rel="icon" href="../nebwa.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../#projects"><img src="../nebwa.svg" width="30" height="28" alt="">NeBwa <span data-ru="← Портфолио">← Portfolio</span></a>
+    <div><button id="lang" lang="ru">RU</button><a href="https://github.com/MrNeBwa/MrNeBwa.github.io/tree/gh-pages/tracefold" rel="noopener" target="_blank">GitHub ↗</a></div>
+  </header>
+  <main>
+    <section class="intro">
+      <small>Go / WebAssembly</small>
+      <h1>Tracefold</h1>
+      <p data-ru="Найди медленные маршруты и ошибки 5xx в HTTP-логах. Данные обрабатываются в браузере и остаются на устройстве.">Find slow routes and 5xx errors in HTTP logs. Your data stays in this browser.</p>
+    </section>
+    <section class="inputs">
+      <div class="bar">
+        <label for="source" data-ru="Источник">Dataset</label>
+        <select id="source">
+          <option value="2500" data-ru="Пример · 2 500 запросов">Sample · 2,500 requests</option>
+          <option value="100000" data-ru="Пример · 100 000 запросов">Sample · 100,000 requests</option>
+          <option value="custom" data-ru="Мои данные · NDJSON">My logs · NDJSON</option>
+        </select>
+        <button id="run" data-ru="Анализировать">Analyze logs</button>
+      </div>
+      <div id="custom" hidden>
+        <label for="log" data-ru="По одной JSON-записи на строку. До 16 МиБ. Используй шаблоны маршрутов без персональных данных.">One JSON object per line, up to 16 MiB. Use route templates without personal data.</label>
+        <textarea id="log" spellcheck="false" rows="5" placeholder='{"method":"GET","route":"/orders/:id","status":200,"duration_ms":8.4}'></textarea>
+        <div class="file">
+          <input type="file" id="file" aria-label="NDJSON file" accept=".json,.log,.jsonl,.ndjson,.txt">
+          <a download href="sample.ndjson" data-ru="Скачать пример ↓">Download example ↓</a>
+        </div>
+      </div>
+      <p role="status" id="message"></p>
+    </section>
+    <section id="results" hidden>
+      <dl>
+        <div><dt data-ru="Запросов">Requests</dt><dd id="total"></dd></div>
+        <div><dt data-ru="Медиана">Median</dt><dd id="median"></dd></div>
+        <div><dt data-ru="Задержка p95">p95 latency</dt><dd id="tail"></dd></div>
+        <div><dt data-ru="Ошибки 5xx">5xx errors</dt><dd id="errors"></dd></div>
+      </dl>
+      <div class="heading">
+        <h2 data-ru="Задержка по маршрутам">Latency by route</h2>
+        <div class="tabs" role="group" aria-label="Percentile">
+          <button aria-pressed="false">p50</button><button aria-pressed="true">p95</button><button aria-pressed="false">p99</button>
+        </div>
+      </div>
+      <div class="table">
+        <table>
+          <thead><tr><th data-ru="Маршрут">Route</th><th data-ru="Запросы">Requests</th><th>5xx</th><th id="metric">p95</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="note"></p>
+      <div class="bottom">
+        <button id="more" hidden data-ru="Ещё маршруты">More routes</button>
+        <button id="save" data-ru="Скачать отчёт JSON ↓">Download JSON report ↓</button>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
